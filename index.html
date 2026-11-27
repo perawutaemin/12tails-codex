@@ -2007,6 +2007,94 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
 .pin-views svg{width:18px;height:18px}.pin-views b{color:#164f86}
 .rd-views{padding:5px 12px 5px 7px;font-size:14px;color:#5bb8ff;background:rgba(91,184,255,.12);border:1px solid rgba(91,184,255,.45);box-shadow:0 0 14px -6px #5bb8ff}
 .rd-views svg{width:22px;height:22px}.rd-views .e-o{fill:#eaf5ff}.rd-views b{color:#e6f3ff;font-size:15px}.rd-views small{font:600 11.5px var(--font);color:#8cc8ff}
+/* ---------- build board v2 (guide cards) ---------- */
+.gd-bar{gap:14px;margin-bottom:22px}
+.gd-bar .brd-tails{gap:10px;padding:6px 2px 8px;align-items:center}
+.gd-bar .brd-tails button{border:0;background:none;min-width:0;height:auto;padding:0;box-shadow:none;transform:none}
+.gd-bar .brd-tails button .ring{width:44px;height:44px;border:2px solid transparent;background:transparent;transition:transform .2s var(--spring),border-color .2s,filter .2s;filter:saturate(.75) brightness(.85)}
+.gd-bar .brd-tails button:hover .ring{transform:translateY(-2px);filter:none}
+.gd-bar .brd-tails button.on{box-shadow:none;transform:none}
+.gd-bar .brd-tails button.on .ring{border-color:var(--gold-hi);filter:none;box-shadow:0 0 14px -2px color-mix(in srgb,var(--gold-hi) 70%,transparent)}
+.gd-bar .brd-tails button i{top:-2px;right:-4px}
+.gd-bar .brd-tails .gd-all{font:700 15px var(--font,inherit);letter-spacing:.04em;color:var(--muted);padding:6px 6px 8px;border-bottom:2px solid transparent;border-radius:0}
+.gd-bar .brd-tails .gd-all.on{color:var(--gold-hi);border-bottom-color:var(--gold)}
+.gd-bar .brd-tails .gd-all i{position:static;margin-left:6px}
+.gd-bar .brd-tags{gap:4px}
+.gd-bar .brd-tags button{border:0;background:none;border-radius:0;padding:6px 12px 8px;font-size:15px;font-weight:600;color:var(--text);border-bottom:2px solid transparent}
+.gd-bar .brd-tags button.on{background:none;color:var(--gold-hi);border-bottom-color:var(--gold);font-weight:700}
+.gd-bar .brd-row2{gap:12px}
+.gd-bar .sel,.gd-bar .brd-q input{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px}
+.gd-write{display:inline-flex;align-items:center;gap:8px;border:1px solid #f7d98c;border-radius:999px;padding:10px 22px;font:700 15px var(--font,inherit);color:#24170b;cursor:pointer;background:linear-gradient(180deg,#f6d98a,#d6a648);box-shadow:0 0 18px -4px rgba(242,207,122,.65),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s var(--spring),box-shadow .2s}
+.gd-write:hover{transform:translateY(-1px);box-shadow:0 0 26px -4px rgba(242,207,122,.85),inset 0 1px 0 rgba(255,255,255,.5)}
+.gd-write.sm{padding:8px 20px;font-size:14px;box-shadow:none}
+.gd-board{padding:0;background:none;box-shadow:none;border-radius:0}
+.gd-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pin-card.gd-card{transform:none;padding:12px 14px 14px;gap:10px;align-items:center;text-align:center;border-radius:16px;color:var(--text);background:linear-gradient(180deg,rgba(38,30,22,.92),rgba(22,17,13,.95));border:1px solid rgba(214,153,63,.22);box-shadow:0 10px 24px -16px rgba(0,0,0,.9);transition:transform .25s var(--spring),border-color .25s,box-shadow .25s}
+.pin-card.gd-card::after{display:none}
+.pin-card.gd-card:hover{transform:translateY(-4px);border-color:rgba(242,207,122,.55);box-shadow:0 18px 34px -18px rgba(0,0,0,.95),0 0 0 1px rgba(242,207,122,.15)}
+.gd-card .pin-fav{top:auto;bottom:12px;right:12px;width:28px;height:28px;background:rgba(0,0,0,.45);border-color:rgba(242,207,122,.25);color:var(--muted)}
+.gd-card .pin-del{top:10px;left:10px;right:auto!important}
+.gd-sks{display:flex;justify-content:center;align-items:flex-start;min-height:84px;padding:2px 0 0;--s:70px}
+.gd-sks.n4{--s:64px}.gd-sks.n5{--s:58px}
+.gd-sk{width:var(--s);height:var(--s);flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3b2c1d,#120c08);border:2px solid #c99a4c;box-shadow:0 0 0 1px #2a1a0c,0 6px 12px -6px rgba(0,0,0,.9);margin:0 -5px;position:relative}
+.gd-sks.n4 .gd-sk:nth-child(even),.gd-sks.n5 .gd-sk:nth-child(even){margin-top:calc(var(--s) * .32)}
+.gd-sk img{width:100%;height:100%;object-fit:cover;transform:scale(1.22)}
+.gd-sk i{font-style:normal;font-weight:700;color:var(--muted)}
+.gd-sk.gd-hero .ring{width:100%;height:100%;border:0}
+.gd-tt{margin:0;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:19px;line-height:1.25;font-weight:700;color:var(--gold-hi);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.gd-tags{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.gd-tail .ring{width:34px;height:34px;border:2px solid color-mix(in srgb,var(--acc) 70%,#000)}
+.gd-lv{font:600 12.5px var(--mono);color:var(--muted)}
+.gd-pill{font-style:normal;font-weight:700;font-size:13.5px;padding:4px 14px;border-radius:999px;color:var(--gold-hi);border:1px solid rgba(214,153,63,.55);background:rgba(214,153,63,.08)}
+.gd-foot{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(214,153,63,.18)}
+.gd-by{font-size:13.5px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gd-by b{color:var(--text);font-weight:600}
+.gd-stat{display:flex;align-items:center;gap:14px}
+.gd-like{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:2px 4px;cursor:pointer;font:700 14px var(--mono);color:#e58a7c;transition:transform .2s var(--spring)}
+.gd-like svg{fill:none;stroke:currentColor;stroke-width:2}.gd-like.on svg{fill:currentColor}.gd-like:active{transform:scale(1.2)}
+.gd-views{display:inline-flex;align-items:center;gap:5px;font:700 14px var(--mono);color:var(--gold-hi)}
+.gd-views svg{color:var(--muted)}
+.gd-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 16px;text-align:center;border-radius:16px;border:1.5px dashed rgba(214,153,63,.45);background:rgba(20,14,10,.55);min-height:250px}
+.gd-cta b{font-size:18px;color:var(--text)}.gd-cta>span:not(.gd-cta-ic){font-size:13.5px;color:var(--muted)}
+.gd-cta-ic .ring{width:76px;height:76px;border:2px dashed rgba(214,153,63,.6);padding:4px}
+.gd-cta .gd-plus{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:2px dashed rgba(214,153,63,.6);color:var(--gold-hi);font-size:34px;font-weight:300}
+.gd-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 0 6px;flex-wrap:wrap}
+.gd-pager button{min-width:42px;height:42px;padding:0 10px;border-radius:12px;border:1px solid rgba(214,153,63,.3);background:rgba(0,0,0,.3);color:var(--text);font:700 16px var(--mono);cursor:pointer}
+.gd-pager button.on{background:linear-gradient(180deg,#f0c56c,#d6993f);color:#24170b;border-color:#f2cf7a}
+.gd-pager button:disabled{opacity:.35;cursor:default}
+.gd-dots{color:var(--muted)}.gd-pgof{margin-left:10px;font:600 15px var(--mono);color:var(--muted)}
+@media (max-width:560px){.gd-grid{grid-template-columns:1fr}.gd-sks{--s:62px}.gd-sks.n4{--s:54px}.gd-sks.n5{--s:48px}.gd-bar .brd-row2>*{flex:1 1 100%;max-width:none}.gd-write{justify-content:center}}
+
+/* ---------- reader: equipment sets (new style) ---------- */
+.rdv-set{padding:4px 0 12px;border-bottom:1px solid rgba(255,255,255,.1)}.rdv-set+.rdv-set{padding-top:12px}.rdv-set:last-child{border-bottom:0}
+.rdv-h{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.rdv-no{font:700 15px var(--mono);color:var(--gold)}
+.rdv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}
+.rdv-cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.rdv-it .ic,.rdv-rp .ic{border:0!important;background:none!important;border-radius:0;box-shadow:none!important}
+.rdv-it .ic::before,.rdv-it .ic::after,.rdv-rp .ic::before,.rdv-rp .ic::after{display:none!important}
+.rdv-it .ic{width:58px;height:58px}.rdv-rp .ic{width:28px;height:28px}
+.rdv-it .ic img,.rdv-rp .ic img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:scale(1.3)}
+.rdv-rp{display:flex;align-items:flex-end;gap:1px;color:var(--gold);margin-top:-4px}
+.rdv-sock{font:700 13px var(--font,inherit);font-style:normal;color:var(--c);white-space:nowrap}
+/* ---------- reader: stat orbs with liquid ---------- */
+.rd3-gs.orbs{display:flex;justify-content:center;align-items:flex-start;gap:16px;flex:0 1 auto;padding:6px 14px;background:none;border:0}
+.orb{display:flex;flex-direction:column;align-items:center;gap:5px}
+.orb-b{position:relative;width:62px;height:62px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:2px solid var(--c);background:radial-gradient(circle at 50% 35%,#1d1a22,#0d0c11);box-shadow:0 0 16px -4px var(--c),inset 0 0 10px rgba(0,0,0,.6);isolation:isolate}
+.orb-lq{position:absolute;left:0;right:0;bottom:0;height:var(--lv);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,transparent),color-mix(in srgb,var(--c) 40%,#000));z-index:0;animation:orbBob 3.2s ease-in-out infinite;animation-delay:var(--dl)}
+.orb-w{position:absolute;left:0;bottom:100%;width:200%;height:9px;margin-bottom:-1px;animation:orbWave 2.4s linear infinite;animation-delay:var(--dl)}
+.orb-w svg{display:block;width:100%;height:100%}.orb-w path{fill:color-mix(in srgb,var(--c) 70%,transparent)}
+.orb-w.w2{height:7px;opacity:.5;animation-duration:3.6s;animation-direction:reverse}.orb-w.w2 path{fill:color-mix(in srgb,var(--c) 90%,#fff)}
+.orb-b::after{content:"";position:absolute;inset:6px 10px auto auto;width:14px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transform:rotate(30deg);z-index:2}
+.orb-b b{position:relative;z-index:1;font:800 16px var(--font,inherit);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.orb em{font:700 12px var(--mono);font-style:normal;letter-spacing:.16em;color:var(--c)}
+@keyframes orbWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes orbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.orb-lq,.orb-w{animation:none}}
+@media (max-width:760px){.orb-b{width:52px;height:52px}.orb-b b{font-size:14px}}
+/* ---------- reader: bigger skill tree (same layout) ---------- */
+.rd3 .rd2-tree .skp-body{padding:8px 4px}.rd3 .rd2-tree .skp-link{flex-basis:4px!important}.rd3 .rd2-tree .sktree{gap:8px!important}
+.rd3 .rd2-tree .skp-body .sk{border-radius:10px}
+.rd3 .rd2-tree .sk[data-ksn]::after{width:22px;height:22px;font-size:12px}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -3517,7 +3605,7 @@ const API="https://12tails-codex-visits.ails-odex.workers.dev";
 const BTAGS=["PVE","PVP"];
 const brdFav=()=>{try{return new Set(JSON.parse(localStorage.getItem("ttc-fav")||"[]"))}catch(_){return new Set()}};
 function favBtn(id,big){const on=brdFav().has(id);return `<button type="button" class="pin-fav${on?" on":""}${big?" big":""}" data-brdfav="${id}" aria-pressed="${on}" title="${on?"เอาออกจาก Fav":"ติดดาว Fav"}"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>${big?`<span>${on?"Fav แล้ว":"Fav"}</span>`:""}</button>`}
-const BRD={list:null,loading:false,err:"",tail:"all",tag:"all",sort:"new",q:"",lim:24};
+const BRD={list:null,loading:false,err:"",tail:"all",tag:"all",sort:"new",q:"",lim:24,page:1};
 const brdLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(_){return d}};
 const brdLiked=()=>new Set(brdLS("ttc-liked",[]));
 const brdAdmin=()=>{try{return localStorage.getItem("ttc-admin")||""}catch(_){return ""}};
@@ -3528,29 +3616,48 @@ function brdList(){const L=(BRD.list||[]).filter(x=>D.tails[x.build.t]),q=BRD.q.
   const f=L.filter(x=>(BRD.tail==="all"||x.build.t===BRD.tail)&&(BRD.tag==="all"||(BRD.tag==="fav"?brdFav().has(x.id):x.tags.includes(BRD.tag)))&&(!q||[x.build.n,x.author,x.desc,x.build.t,D.tails[x.build.t].th,...(x.build.e||[])].join(" ").toLowerCase().includes(q)));
   const hot=x=>(x.likes+1)/Math.pow((now-x.at)/3.6e6+2,1.4);
   return f.sort(BRD.sort==="new"?(a,b)=>b.at-a.at:BRD.sort==="top"?(a,b)=>b.likes-a.likes||b.at-a.at:(a,b)=>hot(b)-hot(a))}
+function brdSks(p){const S=(D.skills||{})[p.t]||[],by=c=>S.find(x=>x.c===c),out=[],seen=new Set();
+  const add=c=>{const s=by(+c);if(!s||!src(s.ic)||seen.has(s.n))return;seen.add(s.n);out.push(s.c)};
+  (p.ks||[]).forEach(k=>add(Array.isArray(k)?k[0]:k));if(p.ic)add(p.ic);
+  const best={};(p.k||[]).forEach(c=>{const s=by(c);if(s&&(!best[s.n]||s.lvn>best[s.n].lvn))best[s.n]=s});
+  Object.values(best).sort((a,b)=>(a.p-b.p)||(b.t-a.t)||(b.lv-a.lv)).forEach(s=>add(s.c));
+  return out.slice(0,out.length>=5?5:Math.max(3,out.length))}
+function gdDate(ms){return new Date(ms).toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short",year:"numeric"})}
 function brdCard(x,i){
-  const p=x.build,v=D.tails[p.t],acc=ACC[p.t]||"#d6993f",tot=brdTot(p),top=STATS.map(k=>[k,tot[k]]).sort((a,b)=>b[1]-a[1]).slice(0,3),liked=brdLiked().has(x.id),art=HERO[nf(v.img)]||src(v.img),adm=brdAdmin();
-  return `<article class="pin-card" data-card="${x.id}" style="--acc:${acc};--r:${[-1.2,.8,-.4,1.1,-.9,.5][i%6]}deg;--d:${Math.min(i,12)*40}ms">
-    <span class="pin-dot" aria-hidden="true"></span>
+  const p=x.build,v=D.tails[p.t],acc=ACC[p.t]||"#d6993f",liked=brdLiked().has(x.id),adm=brdAdmin();
+  if(!skillImgLoaded)loadSkillImg();
+  const sk=brdSks(p),n=sk.length;
+  return `<article class="pin-card gd-card" data-card="${x.id}" style="--acc:${acc};--d:${Math.min(i,12)*40}ms">
     ${adm?`<button type="button" class="pin-del" data-brddel="${x.id}" title="ลบ (แอดมิน)">ลบ</button>`:""}
     ${favBtn(x.id)}
-    <div class="pin-top"><span class="pin-art${p.ic?" sk":""}">${coverImg(p,art,1)}</span>
-      <div class="pin-tt"><span class="pin-tail">${esc(p.t)} · ${esc(v.th)}</span><h4>${esc(p.n)}</h4><span class="pin-meta">Lv ${p.l}${x.tags.filter(g=>g==="PVE"||g==="PVP").map(g=>` <i class="pin-tag">${esc(g)}</i>`).join("")}</span></div></div>
-    <div class="pin-foot"><button type="button" class="pin-like${liked?" on":""}" data-brdlike="${x.id}" aria-pressed="${liked}"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>${x.likes}</button>
-      <span class="pin-by">โดย <b>${esc(x.author)}</b> · ${ago(x.at)}</span>
-      <span class="pin-views" title="เปิดอ่าน ${x.views||0} ครั้ง"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="e-o" d="M1.8 12C4.3 7.2 7.9 4.8 12 4.8s7.7 2.4 10.2 7.2c-2.5 4.8-6.1 7.2-10.2 7.2S4.3 16.8 1.8 12z"/><circle class="e-i" cx="12" cy="12" r="3.9"/><circle class="e-p" cx="12" cy="12" r="1.7"/><circle class="e-s" cx="13.4" cy="10.6" r=".75"/></svg><b>${fmt(x.views||0)}</b></span><button type="button" class="pin-open" data-brdread="${x.id}">อ่าน Build →</button></div>
+    <div class="gd-sks n${n}">${sk.map(c=>`<span class="gd-sk">${skIcon(p.t,c)}</span>`).join("")||`<span class="gd-sk gd-hero">${ring(v.ic||v.img,p.t,"cover")}</span>`}</div>
+    <h4 class="gd-tt">${esc(p.n)}</h4>
+    <div class="gd-tags"><span class="gd-tail" title="${esc(p.t)} · ${esc(v.th)}">${ring(v.ic||v.img,p.t,src(v.ic)?"":"cover")}</span><span class="gd-lv">Lv ${p.l}</span>${x.tags.filter(g=>g==="PVE"||g==="PVP").map(g=>`<i class="gd-pill">${esc(g)}</i>`).join("")}</div>
+    <div class="gd-foot"><span class="gd-by"><b>${esc(x.author)}</b> · ${gdDate(x.at)}</span>
+      <span class="gd-stat"><button type="button" class="gd-like${liked?" on":""}" data-brdlike="${x.id}" aria-pressed="${liked}" title="ถูกใจ"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>${x.likes}</button>
+      <span class="gd-views" title="เปิดอ่าน ${x.views||0} ครั้ง"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.8 12C4.3 7.2 7.9 4.8 12 4.8s7.7 2.4 10.2 7.2c-2.5 4.8-6.1 7.2-10.2 7.2S4.3 16.8 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg>${fmt(x.views||0)}</span></span></div>
   </article>`}
+function gdCta(){const tl=BRD.tail!=="all"?BRD.tail:null,v=tl&&D.tails[tl];
+  return `<div class="gd-cta">${v?`<span class="gd-cta-ic">${ring(v.ic||v.img,tl,src(v.ic)?"":"cover")}</span>`:`<span class="gd-cta-ic gd-plus">+</span>`}
+    <b>${v?`ยังไม่มีไกด์${esc(v.th)}ของคุณ`:"แชร์ Build ของคุณ"}</b><span>มาเป็นคนต่อไปที่เขียนไกด์นี้</span>
+    <button type="button" class="gd-write sm" data-brdnew>+ เขียนไกด์</button></div>`}
+const GD_P1=11,GD_PER=12;
+function gdPages(len){return len<=GD_P1?1:1+Math.ceil((len-GD_P1)/GD_PER)}
+function gdPager(pg,tot){if(tot<=1)return "";const b=(n,l=n,c="")=>`<button type="button" class="${c}${n===pg?" on":""}" data-brdpg="${n}"${n<1||n>tot?" disabled":""}>${l}</button>`;
+  const ns=[...new Set([1,pg-1,pg,pg+1,tot])].filter(n=>n>=1&&n<=tot).sort((a,b)=>a-b);let h="",last=0;
+  ns.forEach(n=>{if(n-last>1)h+=`<span class="gd-dots">…</span>`;h+=b(n);last=n});
+  return `<nav class="gd-pager" aria-label="หน้า">${b(pg-1,"‹","nav")}${h}${b(pg+1,"›","nav")}<span class="gd-pgof">${pg} / ${tot}</span></nav>`}
 function brdView(){
   const tails=Object.keys(D.tails),counts=t=>(BRD.list||[]).filter(x=>t==="all"||x.build.t===t).length;
-  const bar=`<div class="brd-bar"><div class="brd-tails"><button type="button" class="${BRD.tail==="all"?"on":""}" data-brdtail="all">ทุกหาง <i>${counts("all")}</i></button>${tails.map(tl=>{const v=D.tails[tl];return `<button type="button" class="${BRD.tail===tl?"on":""}" data-brdtail="${tl}" title="${esc(v.th)}" style="--acc:${ACC[tl]}">${ring(v.ic||v.img,tl,src(v.ic)?"":"cover")}<i>${counts(tl)||""}</i></button>`}).join("")}</div>
+  const bar=`<div class="brd-bar gd-bar"><div class="brd-tails"><button type="button" class="gd-all ${BRD.tail==="all"?"on":""}" data-brdtail="all">ALL <i>${counts("all")}</i></button>${tails.map(tl=>{const v=D.tails[tl];return `<button type="button" class="${BRD.tail===tl?"on":""}" data-brdtail="${tl}" title="${esc(v.th)}" style="--acc:${ACC[tl]}">${ring(v.ic||v.img,tl,src(v.ic)?"":"cover")}<i>${counts(tl)||""}</i></button>`}).join("")}</div>
     <div class="brd-row2"><div class="brd-tags">${["all",...BTAGS,"fav"].map(g=>`<button type="button" class="${BRD.tag===g?"on":""}${g==="fav"?" fav":""}" data-brdtag="${g}">${g==="all"?"ทุกแท็ก":g==="fav"?`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg> Fav <i>${(BRD.list||[]).filter(x=>brdFav().has(x.id)).length}</i>`:esc(g)}</button>`).join("")}</div>
       <select class="sel" data-brdsort aria-label="เรียงลำดับ"><option value="new"${BRD.sort==="new"?" selected":""}>ใหม่ล่าสุด</option><option value="top"${BRD.sort==="top"?" selected":""}>♥ มากที่สุด</option></select>
       <label class="search brd-q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="brdq" placeholder="ค้นหาชื่อ Build คนโพสต์ หรืออุปกรณ์…" value="${esc(BRD.q)}" autocomplete="off"></label>
-      <button type="button" class="brd-refresh${BRD.loading?" spin":""}" data-brdrefresh title="รีเฟรชกระดาน" aria-label="รีเฟรชกระดาน"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>รีเฟรช</span></button><button type="button" class="mk-btn pin" data-brdnew>สร้าง Build</button></div></div>`;
+      <button type="button" class="brd-refresh${BRD.loading?" spin":""}" data-brdrefresh title="รีเฟรชกระดาน" aria-label="รีเฟรชกระดาน"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>รีเฟรช</span></button><button type="button" class="gd-write" data-brdnew><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>เขียนไกด์</button></div></div>`;
   if(BRD.loading&&!BRD.list)return bar+`<div class="brd-board"><div class="brd-empty">กำลังโหลดกระดาน…</div></div>`;
   if(BRD.err)return bar+`<div class="brd-board"><div class="brd-empty">${BRD.err}</div></div>`;
-  const L=brdList(),shown=L.slice(0,BRD.lim);
-  return bar+`<div class="brd-board">${shown.length?`<div class="brd-grid">${shown.map(brdCard).join("")}</div>${L.length>shown.length?`<div class="brd-more" id="brdMore">กำลังโหลดเพิ่ม… (${L.length-shown.length})</div>`:""}`:`<div class="brd-empty"><b>ยังไม่มี Build บนกระดาน${BRD.tail!=="all"||BRD.tag!=="all"||BRD.q?" ที่ตรงกับตัวกรองนี้":""}</b><span>เป็นคนแรกที่โพสต์ไกด์! กดสร้าง Build แล้วเขียนทีละขั้น</span><button type="button" class="mk-btn pin" data-brdnew>สร้าง Build</button></div>`}
+  const L=brdList(),tot=gdPages(L.length),pg=BRD.page=Math.min(Math.max(1,BRD.page||1),tot),a=pg===1?0:GD_P1+(pg-2)*GD_PER,shown=L.slice(a,pg===1?GD_P1:a+GD_PER);
+  return bar+`<div class="brd-board gd-board">${shown.length?`<div class="brd-grid gd-grid">${pg===1?gdCta():""}${shown.map(brdCard).join("")}</div>${gdPager(pg,tot)}`:`<div class="brd-empty"><b>ยังไม่มี Build บนกระดาน${BRD.tail!=="all"||BRD.tag!=="all"||BRD.q?" ที่ตรงกับตัวกรองนี้":""}</b><span>เป็นคนแรกที่โพสต์ไกด์! กดสร้าง Build แล้วเขียนทีละขั้น</span><button type="button" class="mk-btn pin" data-brdnew>สร้าง Build</button></div>`}
     <div class="brd-admin">${brdAdmin()?`โหมดแอดมินเปิดอยู่ · <button type="button" data-brdadmin="off">ออก</button>`:`<button type="button" data-brdadmin="on">แอดมิน</button>`}</div></div>`}
 function brdRedraw(all){const r=$("#brdRoot");if(!r)return;const f=document.activeElement&&document.activeElement.id==="brdq";r.innerHTML=brdView();if(f){const q=$("#brdq");q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 function brdMoreCheck(){const m=$("#brdMore");if(!m)return;const r=m.getBoundingClientRect();if(r.top<innerHeight+300){BRD.lim+=24;brdRedraw()}}
@@ -3579,12 +3686,12 @@ function brdPostDialog(h){
 }
 document.addEventListener("click",async e=>{
   const pst=e.target.closest("[data-bdpost]");if(pst){brdPostDialog(pst.dataset.bdpost);return}
-  const tl=e.target.closest("[data-brdtail]");if(tl){BRD.tail=tl.dataset.brdtail;BRD.lim=24;brdRedraw();return}
+  const tl=e.target.closest("[data-brdtail]");if(tl){BRD.tail=tl.dataset.brdtail;BRD.page=1;brdRedraw();return}
   const fv=e.target.closest("[data-brdfav]");if(fv){e.stopPropagation();const id=fv.dataset.brdfav,s=brdFav(),on=!s.has(id);on?s.add(id):s.delete(id);try{localStorage.setItem("ttc-fav",JSON.stringify([...s]))}catch(_){}
     document.querySelectorAll(`[data-brdfav="${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.title=on?"เอาออกจาก Fav":"ติดดาว Fav";const sp=b.querySelector("span");if(sp)sp.textContent=on?"Fav แล้ว":"Fav"});
     toast(on?"ติดดาว Fav แล้ว · ดูได้ที่ตัวกรอง Fav":"เอาออกจาก Fav แล้ว");if(BRD.tag==="fav"||document.querySelector(".brd-tags .fav"))brdRedraw();return}
   const rf=e.target.closest("[data-brdrefresh]");if(rf){if(BRD.loading)return;const n0=(BRD.list||[]).length;await brdLoad();if(!BRD.err){const d=(BRD.list||[]).length-n0;toast(d>0?`มี Build ใหม่ ${d} โพสต์`:"กระดานเป็นปัจจุบันแล้ว")}else toast(BRD.err);return}
-  const tg=e.target.closest("[data-brdtag]");if(tg){BRD.tag=tg.dataset.brdtag;BRD.lim=24;brdRedraw();return}
+  const pgb=e.target.closest("[data-brdpg]");if(pgb){if(pgb.disabled)return;BRD.page=+pgb.dataset.brdpg;brdRedraw();const r=$("#brdRoot");if(r)r.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}   const tg=e.target.closest("[data-brdtag]");if(tg){BRD.tag=tg.dataset.brdtag;BRD.page=1;brdRedraw();return}
   if(e.target.closest("[data-brdnew]")){gwChooser(BRD.tail!=="all"?BRD.tail:null);return}
   const op=e.target.closest("[data-brdopen]");if(op){const x=(BRD.list||[]).find(y=>y.id===op.dataset.brdopen);if(!x)return;if(gwFromPack(JSON.parse(JSON.stringify(x.build)),x)){GW.step=1;gwSave();gwOpen();toast("คัดลอกไกด์มาเป็นร่างของคุณแล้ว · แก้แล้วโพสต์เป็นไกด์ใหม่ได้")}return}
   const lk=e.target.closest("[data-brdlike]");if(lk){const id=lk.dataset.brdlike,L=brdLiked(),on=!L.has(id);on?L.add(id):L.delete(id);try{localStorage.setItem("ttc-liked",JSON.stringify([...L]))}catch(_){}
@@ -3595,8 +3702,8 @@ document.addEventListener("click",async e=>{
   const del=e.target.closest("[data-brddel]");if(del){if(del.dataset.armed!=="1"){del.dataset.armed="1";del.textContent="กดอีกครั้งเพื่อลบ";setTimeout(()=>{if(del.isConnected){del.dataset.armed="";del.textContent="ลบ"}},2500);return}
     try{const r=await fetch(API+"/builds/"+del.dataset.brddel,{method:"DELETE",headers:{"X-Admin":brdAdmin()}});if(!r.ok)throw 0;BRD.list=BRD.list.filter(y=>y.id!==del.dataset.brddel);toast("ลบแล้ว");brdRedraw();renderSide()}catch(_){toast("ลบไม่สำเร็จ · รหัสแอดมินไม่ถูกต้อง?")}return}
 });
-document.addEventListener("change",e=>{const s=e.target.closest("[data-brdsort]");if(s){BRD.sort=s.value;BRD.lim=24;brdRedraw()}});
-document.addEventListener("input",e=>{if(e.target.id!=="brdq")return;BRD.q=e.target.value;BRD.lim=24;clearTimeout(window.__brdT);window.__brdT=setTimeout(()=>brdRedraw(),160)});
+document.addEventListener("change",e=>{const s=e.target.closest("[data-brdsort]");if(s){BRD.sort=s.value;BRD.page=1;brdRedraw()}});
+document.addEventListener("input",e=>{if(e.target.id!=="brdq")return;BRD.q=e.target.value;BRD.page=1;clearTimeout(window.__brdT);window.__brdT=setTimeout(()=>brdRedraw(),160)});
 
 let RD=null;
 function rdSets(p){const g=p.g||{};if(p.g&&p.q&&p.q.length)return p.q.slice(0,3).map((s,i)=>({n:s.n||"เซ็ต",i:NS.map((_,k)=>(s.i||[])[k]||""),sk:(g.sk||[])[i]||[],rp:(g.rp||[])[i]||[]}));
@@ -3626,27 +3733,39 @@ function brdRead(id){const x=(BRD.list||[]).find(y=>y.id===id);if(!x)return;cons
   let ov=$("#rdPop");if(!ov){ov=document.createElement("div");ov.id="rdPop";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");document.body.appendChild(ov);
     ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-rdclose]")){ov.classList.remove("show");try{history.replaceState(null,"","#board")}catch(_){}}})}
   ov.className="lvpop rdpop2";
-  const g=rdGauges(p),a=rdArticle(p,x),hasSk=!!(D.skills||{})[h],cls=tailClass(v);
+  const g=rdOrbs(p),a=rdArticle(p,x),hasSk=!!(D.skills||{})[h],cls=tailClass(v);
   ov.innerHTML=`<div class="lvpop-card rd2 rd3" style="--acc:${acc}">
    <header class="rd3-h">${art?`<img class="rd3-hart" src="${art}" alt="">`:""}
     <span class="rd3-cov${p.ic?" sk":""}">${coverImg(p,art)}</span>
     <div class="rd3-tt"><span class="rd2-k">${esc(h)} · ${esc(v.th)}${cls?` · ${esc(cls)}`:""} · Skill Lv ${Math.min(100,p.l||100)}</span><h2>${esc(p.n)}</h2>
      <div class="rd2-meta">${x.tags.map(g=>`<i class="pin-tag">${esc(g)}</i>`).join("")}<span>โดย <b>${esc(x.author)}</b></span><span>${ago(x.at)}</span><span class="rd-views" title="จำนวนครั้งที่เปิดอ่าน"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="e-o" d="M1.8 12C4.3 7.2 7.9 4.8 12 4.8s7.7 2.4 10.2 7.2c-2.5 4.8-6.1 7.2-10.2 7.2S4.3 16.8 1.8 12z"/><circle class="e-i" cx="12" cy="12" r="3.9"/><circle class="e-p" cx="12" cy="12" r="1.7"/><circle class="e-s" cx="13.4" cy="10.6" r=".75"/></svg><b id="rdViews">${fmt(x.views||0)}</b><small>ครั้ง</small></span></div></div>
-    ${g?`<div class="rd3-gs">${g}</div>`:""}
+    ${g?`<div class="rd3-gs orbs">${g}</div>`:""}
     <div class="rd2-acts">${canEdit(x)?`<button type="button" class="mk-btn gold" data-gwedit-rd="${x.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> แก้ไข</button>`:""}${favBtn(x.id,1)}<button type="button" class="pin-like${liked?" on":""}" data-brdlike="${x.id}"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>${x.likes}</button><button type="button" class="mk-btn" data-rdcopy="${x.id}" title="คัดลอกลิงก์"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> คัดลอกลิงก์</button><button type="button" class="icon-btn" data-rdclose aria-label="ปิด">${gwX}</button></div>
    </header>
    <div class="rd3-main">
-    <section class="rd3-col rd3-gear"><h3>เซ็ตอุปกรณ์</h3><div id="rdGear">${rdGear()}</div></section>
+    <section class="rd3-col rd3-gear"><h3>เซ็ตอุปกรณ์</h3><div id="rdGear">${rdGearV()}</div></section>
     ${hasSk?`<section class="rd3-tree"><h3>สายสกิล <small>เรียน ${(p.k||[]).length} สกิล · เลขทอง = สกิลสำคัญ</small></h3><div class="rd2-tree" id="rdTree">${rdTree(p)}</div></section>`:`<section class="rd3-tree"></section>`}
     <section class="rd3-col rd3-side"><div class="rd3-keys"><h3>สกิลสำคัญ</h3><div id="rdKeys">${rdKeys(p)}</div></div>${a?`<div class="rd3-guide"><h3>ไกด์จากผู้เขียน</h3>${a}</div>`:""}</section>
    </div></div>`;
   void ov.offsetWidth;ov.classList.add("show");requestAnimationFrame(rdFit)}
-function rdFit(){const c=$("#rdPop.show .rd3"),tr=$("#rdTree");if(!c||!tr)return;const g=tr.querySelector(".sktree");if(matchMedia("(max-width:1000px),(max-height:600px)").matches){c.style.removeProperty("--sk");g&&g.classList.remove("g2");return}
-  const ps=[...tr.querySelectorAll(".skp")];if(!ps.length)return;const rowsOf=q=>q.querySelectorAll(".skp-row").length,colsOf=q=>Math.max(1,...[...q.querySelectorAll(".skp-row")].map(r=>r.querySelectorAll(".sk").length));
-  const R=ps.map(rowsOf),C=Math.max(...ps.map(colsOf)),tw=tr.clientWidth,th=tr.clientHeight,hd=52,gap=6,lk=8;
-  const fit=(perRow,rowSets)=>{const W=(tw-(perRow-1)*10)/perRow-18-(C-1)*lk;let need=0,heads=0;rowSets.forEach(r=>{need+=r;heads+=1});const H=th-heads*hd-(rowSets.length-1)*10-(need-rowSets.length)*gap;return Math.min(Math.floor(W/C),Math.floor(H/need))};
-  const s4=fit(ps.length,[Math.max(...R)]),s2=ps.length>2?fit(2,[Math.max(R[0],R[1]||0),Math.max(R[2]||0,R[3]||0)]):-1,two=s2>s4;
-  g&&g.classList.toggle("g2",two);c.style.setProperty("--sk",Math.max(24,Math.min(64,two?s2:s4))+"px")}
+function rdGearV(){const S=RD.sets.filter(z=>z.i.some(Boolean));if(!S.length)return `<p class="rd2-empty">ไกด์นี้ไม่ได้ระบุอุปกรณ์</p>`;
+  return `<div class="rdv-sets">${S.map((s,si)=>`<div class="rdv-set">${S.length>1?`<div class="rdv-h"><span class="rdv-no">${si+1}</span>${esc(s.n)}</div>`:""}<div class="rdv-grid">${NS.map(([k,l],i)=>{const n=s.i[i],sk=s.sk&&s.sk[i],rp=s.rp&&s.rp[i]&&D.items[s.rp[i]]?s.rp[i]:"";
+    return n?`<div class="rdv-cell"><span class="rdv-it" title="${esc(l)}: ${esc(n)}">${icon(n)}</span>${rp?`<span class="rdv-rp" title="เรปเป็น ${esc(rp)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a5 5 0 0 0 5 5h9"/><path d="m15 12 4 4-4 4"/></svg>${icon(rp)}</span>`:""}${sk?`<em class="rdv-sock" style="--c:${STC[sk]||"var(--gold-hi)"}">ยัด ${esc(sk.toUpperCase())}</em>`:""}</div>`:`<div class="rdv-cell"></div>`}).join("")}</div></div>`).join("")}</div>`}
+function rdOrbs(p){const st=p.g&&p.g.st;let L;
+  if(st&&Object.keys(st).length){const nums=STATS.filter(k=>st[k]&&st[k].m==="num").map(k=>+st[k].v||0),mx=Math.max(1,...nums);
+    L=STATS.filter(k=>st[k]).map(k=>{const v=st[k];return [k,v.m==="max"?"ตัน":v.m==="follow"?"ตาม":(v.v||"?")+"",v.m==="max"?88:v.m==="follow"?52:Math.max(22,Math.round((+v.v||0)/mx*80)),v.m]})}
+  else{const tot=brdTot(p),top=STATS.map(k=>[k,tot[k]]).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,4),mx=top.length?top[0][1]:1;L=top.map(([k,n])=>[k,fmt(n),Math.max(22,Math.round(n/mx*80)),"num"])}
+  const wv=`<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q15 0 30 6T60 6T90 6T120 6V12H0Z"/></svg>`;
+  return L.map(([k,val,lv,m],i)=>`<div class="orb ${m}" style="--c:${STC[k]};--lv:${lv}%;--dl:${-i*.7}s" title="${k.toUpperCase()}: ${esc(val)}"><span class="orb-b"><span class="orb-lq"><span class="orb-w w1">${wv}</span><span class="orb-w w2">${wv}</span></span><b>${esc(val)}</b></span><em>${k.toUpperCase()}</em></div>`).join("")}
+function rdFit(){const c=$("#rdPop.show .rd3"),tr=$("#rdTree");if(!c||!tr)return;const g=tr.querySelector(".sktree");g&&g.classList.remove("g2");
+  const ps=[...tr.querySelectorAll(".skp")];if(!ps.length)return;
+  if(matchMedia("(max-width:1000px),(max-height:600px)").matches){c.style.removeProperty("--sk");return}
+  c.style.setProperty("--sk","40px");
+  let best=999;ps.forEach(pn=>{const bd=pn.querySelector(".skp-body");if(!bd)return;const cs=getComputedStyle(bd),inner=bd.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const rows=[...pn.querySelectorAll(".skp-row")];if(!rows.length)return;const C=Math.max(...rows.map(r=>r.querySelectorAll(".sk").length)),row=rows.find(r=>r.querySelectorAll(".sk").length===C);
+    const used=[...row.children].reduce((w,el)=>w+el.getBoundingClientRect().width,0)+(row.children.length-1)*(parseFloat(getComputedStyle(row).columnGap)||0),extra=used-C*40;
+    best=Math.min(best,Math.floor((inner-extra-2)/C))});
+  c.style.setProperty("--sk",Math.max(28,Math.min(72,best))+"px")}
 addEventListener("resize",()=>{clearTimeout(rdFit._t);rdFit._t=setTimeout(rdFit,120)});
 document.addEventListener("click",e=>{if(!$("#rdPop.show")||!RD)return;let x;
   if(x=e.target.closest("[data-rdset]")){RD.set=+x.dataset.rdset;$("#rdGear").innerHTML=rdGear();return}
