@@ -2182,6 +2182,15 @@ body:has(#dnPop.show) #bgm{display:none}
 .rdv-cell:hover .rdv-tip,.rdv-cell:focus .rdv-tip{opacity:1;translate:-50% 0}
 .rdv-grid .rdv-cell:nth-child(3n+1) .rdv-tip{left:0;translate:0 -6px}.rdv-grid .rdv-cell:nth-child(3n+1):hover .rdv-tip,.rdv-grid .rdv-cell:nth-child(3n+1):focus .rdv-tip{translate:0 0}.rdv-grid .rdv-cell:nth-child(3n+1) .rdv-tip::after{left:33px}
 .rdv-grid .rdv-cell:nth-child(3n) .rdv-tip{left:auto;right:0;translate:0 -6px}.rdv-grid .rdv-cell:nth-child(3n):hover .rdv-tip,.rdv-grid .rdv-cell:nth-child(3n):focus .rdv-tip{translate:0 0}.rdv-grid .rdv-cell:nth-child(3n) .rdv-tip::after{left:auto;right:27px;translate:0 0}
+/* ---------- board card: single cover + admin delete ---------- */
+.gd-cov{position:relative;width:104px;height:104px;margin:6px auto 2px;flex:none;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--acc) 35%,#3a2410);box-shadow:0 0 0 2px var(--acc),0 10px 24px -10px var(--acc)}
+.gd-cov img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.4);transform-origin:50% 15%}
+.gd-cov.sk{background:radial-gradient(circle at 50% 35%,#3b2c1d,#150e09);box-shadow:0 0 0 2px var(--gold),0 0 22px -4px var(--gold)}
+.gd-cov .cov-sk{transform:none!important;object-fit:cover;object-position:center}
+.gd-card .pin-del{position:absolute;top:10px!important;left:10px!important;right:auto!important;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;border:1px solid #ff8a7a;background:rgba(40,12,8,.92);color:#ffb3a7;font:700 12.5px var(--font);box-shadow:0 4px 12px -4px rgba(0,0,0,.8);cursor:pointer}
+.gd-card .pin-del:hover,.gd-card .pin-del[data-armed="1"]{background:#c0392b;color:#fff;border-color:#c0392b}
+/* gear labels: hovering one item hides any other open (focused) label */
+.rdv-sets:hover .rdv-cell:not(:hover) .rdv-tip{opacity:0!important}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -3782,13 +3791,11 @@ function brdSks(p){const S=(D.skills||{})[p.t]||[],by=c=>S.find(x=>x.c===c),out=
   return out.slice(0,out.length>=5?5:Math.max(3,out.length))}
 function gdDate(ms){return new Date(ms).toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short",year:"numeric"})}
 function brdCard(x,i){
-  const p=x.build,v=D.tails[p.t],acc=ACC[p.t]||"#d6993f",liked=brdLiked().has(x.id),adm=brdAdmin();
-  if(!skillImgLoaded)loadSkillImg();
-  const sk=brdSks(p),n=sk.length;
+  const p=x.build,v=D.tails[p.t],acc=ACC[p.t]||"#d6993f",liked=brdLiked().has(x.id),adm=brdAdmin(),art=HERO[nf(v.img)]||src(v.img);
   return `<article class="pin-card gd-card" data-card="${x.id}" style="--acc:${acc};--d:${Math.min(i,12)*40}ms">
     ${adm?`<button type="button" class="pin-del" data-brddel="${x.id}" title="ลบ (แอดมิน)">ลบ</button>`:""}
     ${favBtn(x.id)}
-    <div class="gd-sks n${n}">${sk.map(c=>`<span class="gd-sk">${skIcon(p.t,c)}</span>`).join("")||`<span class="gd-sk gd-hero">${ring(v.ic||v.img,p.t,"cover")}</span>`}</div>
+    <span class="gd-cov${p.ic?" sk":""}">${coverImg(p,art,1)}</span>
     <h4 class="gd-tt">${esc(p.n)}</h4>
     <div class="gd-tags"><span class="gd-tail" title="${esc(p.t)} · ${esc(v.th)}">${ring(v.ic||v.img,p.t,src(v.ic)?"":"cover")}</span><span class="gd-lv">Lv ${p.l}</span>${x.tags.filter(g=>g==="PVE"||g==="PVP").map(g=>`<i class="gd-pill">${esc(g)}</i>`).join("")}</div>
     <div class="gd-foot"><span class="gd-by"><b>${esc(x.author)}</b> · ${gdDate(x.at)}</span>
@@ -3926,6 +3933,7 @@ function rdFit(){const c=$("#rdPop.show .rd3"),tr=$("#rdTree");if(!c||!tr)return
   c.style.setProperty("--sk",Math.max(28,Math.min(72,best))+"px")}
 addEventListener("resize",()=>{clearTimeout(rdFit._t);rdFit._t=setTimeout(rdFit,120)});
 document.addEventListener("click",e=>{if(!$("#rdPop.show")||!RD)return;let x;
+  {const c=e.target.closest(".rdv-cell[tabindex]"),a=document.activeElement;if(c&&c.dataset.open==="1"){c.dataset.open="";c.blur()}else if(c){document.querySelectorAll(".rdv-cell[data-open]").forEach(o=>o.dataset.open="");c.dataset.open="1"}else if(a&&a.matches&&a.matches(".rdv-cell"))a.blur()}
   if(x=e.target.closest("[data-rdset]")){RD.set=+x.dataset.rdset;$("#rdGear").innerHTML=rdGear();return}
   if(x=e.target.closest("[data-rdgo]")){const el=document.getElementById(x.dataset.rdgo),sc=$("#rdScroll");if(el&&sc)sc.scrollTo({top:el.offsetTop-56,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}});
 document.addEventListener("click",e=>{const r=e.target.closest("[data-brdread]");if(r){brdRead(r.dataset.brdread);return}
