@@ -2191,6 +2191,14 @@ body:has(#dnPop.show) #bgm{display:none}
 .gd-card .pin-del:hover,.gd-card .pin-del[data-armed="1"]{background:#c0392b;color:#fff;border-color:#c0392b}
 /* gear labels: hovering one item hides any other open (focused) label */
 .rdv-sets:hover .rdv-cell:not(:hover) .rdv-tip{opacity:0!important}
+/* ---------- board card: framed skill tiles (same frame as reader cover) ---------- */
+.gd-covs{display:flex;justify-content:center;gap:8px;margin:6px auto 2px;--s:104px}
+.gd-covs.n2{--s:84px}.gd-covs.n3{--s:66px}.gd-covs.n4,.gd-covs.n5{--s:60px;flex-wrap:wrap;max-width:calc(var(--s) * 3 + 16px)}
+.gd-card .pin-del{top:10px!important;right:10px!important;left:auto!important}
+.gd-card:has(.pin-del) .gd-covs{margin-top:30px}
+.gd-covs .gd-cov{width:var(--s);height:var(--s);margin:0;border-radius:calc(var(--s) * .2)}
+.gd-covs .gd-cov img{width:100%;height:100%;object-fit:cover;transform:none;object-position:center}
+.gd-covs .gd-cov>i{font-style:normal;font-weight:700;color:var(--muted)}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -3792,10 +3800,12 @@ function brdSks(p){const S=(D.skills||{})[p.t]||[],by=c=>S.find(x=>x.c===c),out=
 function gdDate(ms){return new Date(ms).toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short",year:"numeric"})}
 function brdCard(x,i){
   const p=x.build,v=D.tails[p.t],acc=ACC[p.t]||"#d6993f",liked=brdLiked().has(x.id),adm=brdAdmin(),art=HERO[nf(v.img)]||src(v.img);
+  if(!skillImgLoaded)loadSkillImg();
+  const sk=brdSks(p),n=sk.length;
   return `<article class="pin-card gd-card" data-card="${x.id}" style="--acc:${acc};--d:${Math.min(i,12)*40}ms">
     ${adm?`<button type="button" class="pin-del" data-brddel="${x.id}" title="ลบ (แอดมิน)">ลบ</button>`:""}
     ${favBtn(x.id)}
-    <span class="gd-cov${p.ic?" sk":""}">${coverImg(p,art,1)}</span>
+    <div class="gd-covs n${n||1}">${n?sk.map(c=>`<span class="gd-cov sk">${skIcon(p.t,c)}</span>`).join(""):`<span class="gd-cov${p.ic?" sk":""}">${coverImg(p,art,1)}</span>`}</div>
     <h4 class="gd-tt">${esc(p.n)}</h4>
     <div class="gd-tags"><span class="gd-tail" title="${esc(p.t)} · ${esc(v.th)}">${ring(v.ic||v.img,p.t,src(v.ic)?"":"cover")}</span><span class="gd-lv">Lv ${p.l}</span>${x.tags.filter(g=>g==="PVE"||g==="PVP").map(g=>`<i class="gd-pill">${esc(g)}</i>`).join("")}</div>
     <div class="gd-foot"><span class="gd-by"><b>${esc(x.author)}</b> · ${gdDate(x.at)}</span>
