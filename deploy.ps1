@@ -22,5 +22,6 @@ $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Env
 git add -A 2>$null
 git commit -q -m ("Update site " + (Get-Date -Format "yyyy-MM-dd HH:mm")) 2>$null
 git push -q 2>$null
+if ($LASTEXITCODE -ne 0) { Write-Output "PUSH FAILED - GitHub has newer commits. Run: git pull --rebase, then deploy again."; exit 1 }
 Write-Output ("Pushed " + (git log --oneline -1))
 Pop-Location
