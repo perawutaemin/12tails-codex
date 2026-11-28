@@ -2183,22 +2183,17 @@ body:has(#dnPop.show) #bgm{display:none}
 .rdv-grid .rdv-cell:nth-child(3n+1) .rdv-tip{left:0;translate:0 -6px}.rdv-grid .rdv-cell:nth-child(3n+1):hover .rdv-tip,.rdv-grid .rdv-cell:nth-child(3n+1):focus .rdv-tip{translate:0 0}.rdv-grid .rdv-cell:nth-child(3n+1) .rdv-tip::after{left:33px}
 .rdv-grid .rdv-cell:nth-child(3n) .rdv-tip{left:auto;right:0;translate:0 -6px}.rdv-grid .rdv-cell:nth-child(3n):hover .rdv-tip,.rdv-grid .rdv-cell:nth-child(3n):focus .rdv-tip{translate:0 0}.rdv-grid .rdv-cell:nth-child(3n) .rdv-tip::after{left:auto;right:27px;translate:0 0}
 /* ---------- board card: single cover + admin delete ---------- */
-.gd-cov{position:relative;width:104px;height:104px;margin:6px auto 2px;flex:none;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--acc) 35%,#3a2410);box-shadow:0 0 0 2px var(--acc),0 10px 24px -10px var(--acc)}
-.gd-cov img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.4);transform-origin:50% 15%}
-.gd-cov.sk{background:radial-gradient(circle at 50% 35%,#3b2c1d,#150e09);box-shadow:0 0 0 2px var(--gold),0 0 22px -4px var(--gold)}
-.gd-cov .cov-sk{transform:none!important;object-fit:cover;object-position:center}
 .gd-card .pin-del{position:absolute;top:10px!important;left:10px!important;right:auto!important;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;border:1px solid #ff8a7a;background:rgba(40,12,8,.92);color:#ffb3a7;font:700 12.5px var(--font);box-shadow:0 4px 12px -4px rgba(0,0,0,.8);cursor:pointer}
 .gd-card .pin-del:hover,.gd-card .pin-del[data-armed="1"]{background:#c0392b;color:#fff;border-color:#c0392b}
 /* gear labels: hovering one item hides any other open (focused) label */
 .rdv-sets:hover .rdv-cell:not(:hover) .rdv-tip{opacity:0!important}
-/* ---------- board card: framed skill tiles (same frame as reader cover) ---------- */
-.gd-covs{display:flex;justify-content:center;gap:8px;margin:6px auto 2px;--s:104px}
-.gd-covs.n2{--s:84px}.gd-covs.n3{--s:66px}.gd-covs.n4,.gd-covs.n5{--s:60px;flex-wrap:wrap;max-width:calc(var(--s) * 3 + 16px)}
 .gd-card .pin-del{top:10px!important;right:10px!important;left:auto!important}
-.gd-card:has(.pin-del) .gd-covs{margin-top:30px}
-.gd-covs .gd-cov{width:var(--s);height:var(--s);margin:0;border-radius:calc(var(--s) * .2)}
-.gd-covs .gd-cov img{width:100%;height:100%;object-fit:cover;transform:none;object-position:center}
-.gd-covs .gd-cov>i{font-style:normal;font-weight:700;color:var(--muted)}
+.gd-card:has(.pin-del) .gd-sks{margin-top:30px}
+/* ---------- reader header: same image cluster as the board cards ---------- */
+.rd-sks{flex:none;min-height:0;padding:0;margin:0 4px 0 6px;--s:76px}
+.rd-sks.n2{--s:72px}.rd-sks.n3{--s:66px}.rd-sks.n4{--s:60px}.rd-sks.n5{--s:56px}
+.rd-sks.n4,.rd-sks.n5{padding-bottom:calc(var(--s) * .32)}
+@media (max-width:760px){.rd-sks{--s:50px!important}}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -3805,7 +3800,7 @@ function brdCard(x,i){
   return `<article class="pin-card gd-card" data-card="${x.id}" style="--acc:${acc};--d:${Math.min(i,12)*40}ms">
     ${adm?`<button type="button" class="pin-del" data-brddel="${x.id}" title="ลบ (แอดมิน)">ลบ</button>`:""}
     ${favBtn(x.id)}
-    <div class="gd-covs n${n||1}">${n?sk.map(c=>`<span class="gd-cov sk">${skIcon(p.t,c)}</span>`).join(""):`<span class="gd-cov${p.ic?" sk":""}">${coverImg(p,art,1)}</span>`}</div>
+    <div class="gd-sks n${n}">${sk.map(c=>`<span class="gd-sk">${skIcon(p.t,c)}</span>`).join("")||`<span class="gd-sk gd-hero">${ring(v.ic||v.img,p.t,"cover")}</span>`}</div>
     <h4 class="gd-tt">${esc(p.n)}</h4>
     <div class="gd-tags"><span class="gd-tail" title="${esc(p.t)} · ${esc(v.th)}">${ring(v.ic||v.img,p.t,src(v.ic)?"":"cover")}</span><span class="gd-lv">Lv ${p.l}</span>${x.tags.filter(g=>g==="PVE"||g==="PVP").map(g=>`<i class="gd-pill">${esc(g)}</i>`).join("")}</div>
     <div class="gd-foot"><span class="gd-by"><b>${esc(x.author)}</b> · ${gdDate(x.at)}</span>
@@ -3911,7 +3906,7 @@ function brdRead(id){const x=(BRD.list||[]).find(y=>y.id===id);if(!x)return;cons
   const g=rdOrbs(p),a=rdArticle(p,x),hasSk=!!(D.skills||{})[h],cls=tailClass(v);
   ov.innerHTML=`<div class="lvpop-card rd2 rd3" style="--acc:${acc}">
    <header class="rd3-h">${art?`<img class="rd3-hart" src="${art}" alt="">`:""}
-    <span class="rd3-cov${p.ic?" sk":""}">${coverImg(p,art)}</span>
+    ${(()=>{if(!skillImgLoaded)loadSkillImg();const sk=brdSks(p),n=sk.length;return n?`<div class="gd-sks rd-sks n${n}">${sk.map(c=>`<span class="gd-sk">${skIcon(p.t,c)}</span>`).join("")}</div>`:`<span class="rd3-cov${p.ic?" sk":""}">${coverImg(p,art)}</span>`})()}
     <div class="rd3-tt"><span class="rd2-k">${esc(h)} · ${esc(v.th)}${cls?` · ${esc(cls)}`:""} · Skill Lv ${Math.min(100,p.l||100)}</span><h2>${esc(p.n)}</h2>
      <div class="rd2-meta">${x.tags.map(g=>`<i class="pin-tag">${esc(g)}</i>`).join("")}<span>โดย <b>${esc(x.author)}</b></span><span>${ago(x.at)}</span><span class="rd-views" title="จำนวนครั้งที่เปิดอ่าน"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="e-o" d="M1.8 12C4.3 7.2 7.9 4.8 12 4.8s7.7 2.4 10.2 7.2c-2.5 4.8-6.1 7.2-10.2 7.2S4.3 16.8 1.8 12z"/><circle class="e-i" cx="12" cy="12" r="3.9"/><circle class="e-p" cx="12" cy="12" r="1.7"/><circle class="e-s" cx="13.4" cy="10.6" r=".75"/></svg><b id="rdViews">${fmt(x.views||0)}</b><small>ครั้ง</small></span></div></div>
     ${g?`<div class="rd3-gs orbs">${g}</div>`:""}
