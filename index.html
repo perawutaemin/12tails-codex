@@ -2142,6 +2142,13 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
 .dn-note{margin:0;color:var(--muted);font-size:13px}
 @media (max-width:980px){.dn-grid{grid-template-columns:1fr}.dn-right{position:static;max-height:none}}
 @media (max-width:640px){.dn-pay{grid-template-columns:1fr;justify-items:center;text-align:center}.dn-qr{width:200px}.dn-how ol{align-items:flex-start;text-align:left}.dn-row{grid-template-columns:1fr}.dn-pi{grid-template-columns:1fr 80px}}
+/* ---------- top bar donate ---------- */
+.top-donate{display:inline-flex;align-items:center;gap:7px;flex:none;height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,138,122,.55);background:linear-gradient(135deg,rgba(226,85,63,.22),rgba(192,57,43,.12));color:#ffb3a7;font:700 14px var(--font);cursor:pointer;transition:transform .2s var(--spring),background .2s,box-shadow .2s}
+.top-donate svg{width:18px;height:18px;fill:#ff6b5a;filter:drop-shadow(0 0 6px rgba(255,107,90,.6));animation:tdBeat 2.4s ease-in-out infinite}
+.top-donate:hover{transform:translateY(-1px);background:linear-gradient(135deg,#e2553f,#c2382a);color:#fff;box-shadow:0 10px 22px -10px #e2553f}.top-donate:hover svg{fill:#fff}
+@keyframes tdBeat{0%,60%,100%{transform:scale(1)}10%,30%{transform:scale(1.18)}20%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.top-donate svg{animation:none}}
+@media (max-width:760px){.top-donate span{display:none}.top-donate{width:40px;padding:0;justify-content:center}}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -2218,7 +2225,7 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
     <span id="imgStatus" hidden></span>
   </aside>
   <main>
-    <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><span class="disclaimer">เว็บแฟนเมด ไม่ใช่ของ Official</span><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
+    <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><span class="disclaimer">เว็บแฟนเมด ไม่ใช่ของ Official</span><button type="button" class="top-donate" data-gwtab="donate" title="สนับสนุนเว็บ · ดูผู้สนับสนุน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>สนับสนุน</span></button><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
     <div class="filters"><div class="fchips" id="filters"></div><label class="search fsearch" for="q">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="ค้นหาไอเทม NPC มอนสเตอร์…" autocomplete="off">
