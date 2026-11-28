@@ -4,7 +4,10 @@
 //   POST     /builds      post a build
 //   POST     /builds/:id/like   like once per IP
 //   PUT      /builds/:id  edit (body.tok = edit key from the POST reply, or X-Admin)
-//   DELETE   /builds/:id  admin only (header X-Admin = env.ADMIN_KEY)
+//   DELETE   /builds/:id  admin only
+//   GET      /donors      approved supporters (public)
+//   POST     /donate      submit a slip (QR payload only, never the image) -> pending review
+//   GET      /donate/pending, POST /donate/:id/approve, DELETE /donate/:id   admin only (header X-Admin = env.ADMIN_KEY)
 const ORIGINS = ["https://perawutaemin.github.io", "https://claude.ai"];
 const day = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // Bangkok date
 const TAILS = ["Wolf", "Bison", "Panda", "Whale", "Cat", "Chameleon", "Rabbit", "Mole", "Monkey", "Penguin", "Sheep", "Bat"];
@@ -43,6 +46,8 @@ function parsePost(body) {
   return { build, author: clean(body.author, 24) || "ไม่ระบุชื่อ", desc: clean(body.desc, 200), tags: (body.tags || []).filter((x) => TAGS.includes(x)).slice(0, 3) };
 }
 const pub = ({ ip: _, tk: __, ...b }) => b;
+async function readArr(kv, k) { try { return JSON.parse((await kv.get(k)) || "[]"); } catch { return []; } }
+const pubDon = ({ ip: _, ref: __, ...d }) => d;
 async function readBuilds(kv) { try { return JSON.parse((await kv.get("builds")) || "[]"); } catch { return []; } }
 export default {
   async fetch(req, env) {
@@ -75,6 +80,46 @@ export default {
       const list = await readBuilds(kv); list.unshift(b);
       await kv.put("builds", JSON.stringify(list.slice(0, 2000)));
       return J({ ...pub(b), tok }, 201);
+    }
+
+    if (path === "/donors" && req.method === "GET") return J((await readArr(kv, "donors")).map(pubDon));
+    if (path === "/donate" && req.method === "POST") {
+      let body; try { body = await req.json(); } catch { return J({ error: "ข้อมูลไม่ถูกต้อง" }, 400); }
+      const ref = clean(body.ref, 400), name = clean(body.name, 24);
+      if (!name) return J({ error: "ใส่ชื่อที่จะแสดงก่อนนะ" }, 400);
+      if (ref.length < 10) return J({ error: "อ่าน QR บนสลิปไม่ได้" }, 400);
+      const rk = "drl:" + ip, used = +(await kv.get(rk)) || 0;
+      if (used >= 10) return J({ error: "ส่งสลิปถี่เกินไป ลองใหม่ภายหลัง" }, 429);
+      const sk = "slip:" + (await sha(ref));
+      if (await kv.get(sk)) return J({ error: "สลิปนี้ถูกใช้ไปแล้ว" }, 409);
+      // mock mode: no slip-verification API yet -> queue for admin review
+      const d = { id: crypto.randomUUID().slice(0, 8), at: Date.now(), name, msg: clean(body.msg, 100), amt: Math.max(0, Math.min(1e6, Math.round(+body.amt || 0))), ref: await sha(ref), ip };
+      const pend = await readArr(kv, "donpend"); pend.unshift(d);
+      await kv.put("donpend", JSON.stringify(pend.slice(0, 500)));
+      await kv.put(sk, "1", { expirationTtl: 400 * 86400 }); await kv.put(rk, String(used + 1), { expirationTtl: 3600 });
+      return J({ status: "pending", id: d.id }, 201);
+    }
+    if (path === "/donate/pending" && req.method === "GET") {
+      if (!isAdmin(req, env)) return J({ error: "ไม่มีสิทธิ์" }, 403);
+      return J((await readArr(kv, "donpend")).map(pubDon));
+    }
+    let dm = path.match(/^\/donate\/([\w-]{4,12})\/approve$/);
+    if (dm && req.method === "POST") {
+      if (!isAdmin(req, env)) return J({ error: "ไม่มีสิทธิ์" }, 403);
+      let body = {}; try { body = await req.json(); } catch {}
+      const pend = await readArr(kv, "donpend"), i = pend.findIndex((x) => x.id === dm[1]);
+      if (i < 0) return J({ error: "ไม่พบรายการ" }, 404);
+      const [d] = pend.splice(i, 1); if (body.amt != null) d.amt = Math.max(0, Math.min(1e6, Math.round(+body.amt || 0)));
+      const don = await readArr(kv, "donors"); don.unshift(d);
+      await kv.put("donpend", JSON.stringify(pend)); await kv.put("donors", JSON.stringify(don.slice(0, 2000)));
+      return J(pubDon(d));
+    }
+    dm = path.match(/^\/donate\/([\w-]{4,12})$/);
+    if (dm && req.method === "DELETE") {
+      if (!isAdmin(req, env)) return J({ error: "ไม่มีสิทธิ์" }, 403);
+      let n = 0;
+      for (const k of ["donpend", "donors"]) { const a = await readArr(kv, k), b = a.filter((x) => x.id !== dm[1]); n += a.length - b.length; if (b.length !== a.length) await kv.put(k, JSON.stringify(b)); }
+      return J({ deleted: n });
     }
 
     let m = path.match(/^\/builds\/([\w-]{4,12})\/like$/);
