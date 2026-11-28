@@ -2161,7 +2161,7 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){.dn-track{animation:none;flex-wrap:wrap;width:auto}.dn-run[aria-hidden]{display:none}}
 /* ---------- donate popup ---------- */
 body:has(#dnPop.show) #bgm{display:none}
-.dnpop{padding:16px;background:#0d0805;backdrop-filter:none}
+.dnpop{padding:16px;background:rgba(8,5,3,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .lvpop-card.dn-pop{width:min(1180px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:0;overflow:hidden;background:#1a110b}
 .dn-ph{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#2b1d12,#22170e)}
 .dn-ph>div{flex:1;min-width:0;display:flex;flex-direction:column}.dn-ph b{font-size:18px;color:var(--gold-hi)}.dn-ph small{font-size:12.5px;color:var(--muted)}
@@ -2194,6 +2194,15 @@ body:has(#dnPop.show) #bgm{display:none}
 .rd-sks.n2{--s:72px}.rd-sks.n3{--s:66px}.rd-sks.n4{--s:60px}.rd-sks.n5{--s:56px}
 .rd-sks.n4,.rd-sks.n5{padding-bottom:calc(var(--s) * .32)}
 @media (max-width:760px){.rd-sks{--s:50px!important}}
+/* ---------- supporter strip on the page ---------- */
+.dn-main{display:flex;align-items:stretch;width:100%;min-height:40px;margin:0 0 12px;padding:0;border:1px solid rgba(255,138,122,.28);border-radius:12px;overflow:hidden;background:rgba(30,18,12,.6);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.dn-main:empty{display:none}
+.dn-main:hover{border-color:rgba(255,138,122,.6)}
+.dn-mlab{display:flex;align-items:center;gap:6px;flex:none;padding:0 14px;background:linear-gradient(135deg,#e2553f,#c2382a);color:#fff;font:700 13px var(--font);white-space:nowrap}
+.dn-mlab svg{width:15px;height:15px;fill:#fff}.dn-mlab i{font-style:normal;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.22)}
+.dn-main .dn-tick{flex:1;min-width:0;border-bottom:0;background:none}
+.dn-main .dn-run{padding:9px 0}
+@media (max-width:640px){.dn-mlab{padding:0 10px;font-size:12px}}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -2271,6 +2280,7 @@ body:has(#dnPop.show) #bgm{display:none}
   </aside>
   <main>
     <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><span class="disclaimer">เว็บแฟนเมด ไม่ใช่ของ Official</span><button type="button" class="top-donate" data-dnopen title="สนับสนุนเว็บ · ดูผู้สนับสนุน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>สนับสนุน</span></button><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
+    <button type="button" class="dn-main" id="dnTickMain" data-dnopen aria-label="ผู้สนับสนุน · กดเพื่อสนับสนุน"></button>
     <div class="filters"><div class="fchips" id="filters"></div><label class="search fsearch" for="q">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="ค้นหาไอเทม NPC มอนสเตอร์…" autocomplete="off">
@@ -3720,10 +3730,12 @@ function dnClose(){const ov=$("#dnPop");if(ov)ov.classList.remove("show");docume
 async function dnLoad(){DN.loading=true;try{const r=await fetch(API+"/donors",{cache:"no-store"});DN.list=await r.json()}catch(_){DN.list=[]}
   if(brdAdmin())try{const r=await fetch(API+"/donate/pending",{headers:{"X-Admin":brdAdmin()},cache:"no-store"});DN.pend=r.ok?await r.json():null}catch(_){DN.pend=null}
   DN.loading=false;dnRedraw();try{renderSide()}catch(_){}}
-function dnRedraw(){const k=$("#dnTick");if(k)k.innerHTML=dnTickerHTML();const r=$("#dnRoot");if(!r)return;const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#dnForm");if(f)return dnWall();r.innerHTML=dnView();dnQR()}
-function dnWall(){const w=$("#dnWall");if(w)w.innerHTML=dnWallHTML();const k=$("#dnTick");if(k)k.innerHTML=dnTickerHTML()}
+function dnRedraw(){dnTickAll();const r=$("#dnRoot");if(!r)return;const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#dnForm");if(f)return dnWall();r.innerHTML=dnView();dnQR()}
+function dnWall(){const w=$("#dnWall");if(w)w.innerHTML=dnWallHTML();dnTickAll()}
 const baht=n=>(+n||0).toLocaleString("th-TH");
 const DN_SAMPLE=(()=>{const h=3600e3,n=Date.now();return [["Haru",500,"ขอบคุณที่ทำเว็บนะ ใช้ทุกวันเลย",2*h],["มิ้นท์",300,"",26*h],["KuyRai",200,"สู้ๆ ครับ",5*h],["Laurentz",150,"อยากให้เพิ่มแผนที่อีก",3*24*h],["focuss",100,"",40*60e3],["น้องหมี",50,"♥",9*h],["Ploy",20,"",12*60e3]].map(([name,amt,msg,ago],i)=>({id:"s"+i,name,amt,msg,at:n-ago}))})();
+function dnMainHTML(){const demo=!DONATE.promptpay&&DN.list&&!DN.list.length;return `<span class="dn-mlab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>ผู้สนับสนุน${demo?`<i>ตัวอย่าง</i>`:""}</span>${dnTickerHTML()}`}
+function dnTickAll(){const k=$("#dnTick");if(k)k.innerHTML=dnTickerHTML();const m=$("#dnTickMain");if(m&&DN.list)m.innerHTML=dnMainHTML()}
 function dnTickerHTML(){const demo=!DONATE.promptpay&&DN.list&&!DN.list.length,L=(demo?DN_SAMPLE:(DN.list||[])).slice().sort((a,b)=>b.at-a.at).slice(0,30);
   if(!L.length)return `<div class="dn-tick empty"><span>ยังไม่มีผู้สนับสนุน · มาเป็นคนแรกกัน ♥</span></div>`;
   const row=L.map(x=>`<span class="dn-ti"><b>${esc(x.name)}</b><em>฿${baht(x.amt)}</em>${x.msg?`<i>“${esc(x.msg)}”</i>`:""}</span>`).join('<span class="dn-tsep">♥</span>');
@@ -3755,6 +3767,7 @@ async function dnReadSlip(file){DN.slip=null;DN.slipErr="";try{const jsQR=await 
   if(r&&r.data&&r.data.length>=10)DN.slip=r.data;else DN.slipErr="ไม่พบ QR บนสลิป ลองครอปให้เห็น QR ชัดๆ"}catch(_){DN.slipErr="อ่านรูปไม่ได้ ลองใหม่อีกครั้ง"}
   const keep={n:$("#dnName")?.value,a:$("#dnAmt")?.value,m:$("#dnMsg")?.value};const r=$("#dnRoot");if(r){r.innerHTML=dnView();dnQR();if(keep.n!=null){$("#dnName").value=keep.n;$("#dnAmt").value=keep.a;$("#dnMsg").value=keep.m}}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#dnPop.show"))dnClose()});
+setTimeout(()=>{if(!DN.list&&!DN.loading)dnLoad()},1200);
 setTimeout(()=>{if(DN_LINK){try{$("#landing").hidden=true;$("#srv").hidden=true;enterApp("tails",true)}catch(_){}setTimeout(dnOpen,200)}},600);
 document.addEventListener("change",e=>{if(e.target.id==="dnFile"&&e.target.files[0])dnReadSlip(e.target.files[0])});
 document.addEventListener("submit",async e=>{if(e.target.id!=="dnForm")return;e.preventDefault();if(DN.busy)return;
