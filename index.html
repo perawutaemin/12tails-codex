@@ -2170,6 +2170,18 @@ body:has(#dnPop.show) #bgm{display:none}
 .dn-pb .dn-right{position:sticky;top:0;max-height:calc(100vh - 140px)}
 @media (max-width:980px){.dn-pb .dn-right{position:static;max-height:none}}
 @media (max-width:640px){.dnpop{padding:0}.lvpop-card.dn-pop{max-height:100vh;max-height:100dvh;height:100dvh;border-radius:0}.dn-pb{padding:12px}}
+/* ---------- reader gear: brighter tiles + hover label ---------- */
+.rdv-cell{position:relative;padding:6px 2px 4px;border-radius:14px;cursor:default;outline:none;transition:background .2s}
+.rdv-it{display:grid;place-items:center;width:66px;height:66px;border-radius:14px;background:radial-gradient(circle at 50% 40%,rgba(255,236,200,.22),rgba(255,236,200,.05) 70%);border:1px solid rgba(242,207,122,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .2s var(--spring),border-color .2s,box-shadow .2s}
+.rdv-it .ic img{filter:brightness(1.18) saturate(1.1) drop-shadow(0 2px 3px rgba(0,0,0,.5))!important}
+.rdv-cell:hover,.rdv-cell:focus-visible{background:rgba(242,207,122,.06)}
+.rdv-cell:hover .rdv-it,.rdv-cell:focus .rdv-it{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 0 14px -4px rgba(242,207,122,.7)}
+.rdv-tip{position:absolute;top:74px;left:50%;translate:-50% -6px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:220px;padding:8px 12px;border-radius:10px;background:#0f0a06;border:1px solid var(--gold);box-shadow:0 10px 24px -8px rgba(0,0,0,.9);text-align:center;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
+.rdv-tip::after{content:"";position:absolute;bottom:100%;left:50%;translate:-50% 0;border:6px solid transparent;border-bottom-color:var(--gold)}
+.rdv-tip small{font-size:11px;color:var(--gold)}.rdv-tip b{font-size:14px;color:#fff;white-space:normal}.rdv-tip i{font-style:normal;font-size:12px;color:#c9a0ff}.rdv-tip em{font:700 12px var(--mono);font-style:normal;color:var(--c)}
+.rdv-cell:hover .rdv-tip,.rdv-cell:focus .rdv-tip{opacity:1;translate:-50% 0}
+.rdv-grid .rdv-cell:nth-child(3n+1) .rdv-tip{left:0;translate:0 -6px}.rdv-grid .rdv-cell:nth-child(3n+1):hover .rdv-tip,.rdv-grid .rdv-cell:nth-child(3n+1):focus .rdv-tip{translate:0 0}.rdv-grid .rdv-cell:nth-child(3n+1) .rdv-tip::after{left:33px}
+.rdv-grid .rdv-cell:nth-child(3n) .rdv-tip{left:auto;right:0;translate:0 -6px}.rdv-grid .rdv-cell:nth-child(3n):hover .rdv-tip,.rdv-grid .rdv-cell:nth-child(3n):focus .rdv-tip{translate:0 0}.rdv-grid .rdv-cell:nth-child(3n) .rdv-tip::after{left:auto;right:27px;translate:0 0}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -3896,7 +3908,7 @@ function brdRead(id){const x=(BRD.list||[]).find(y=>y.id===id);if(!x)return;cons
   void ov.offsetWidth;ov.classList.add("show");requestAnimationFrame(rdFit)}
 function rdGearV(){const S=RD.sets.filter(z=>z.i.some(Boolean));if(!S.length)return `<p class="rd2-empty">ไกด์นี้ไม่ได้ระบุอุปกรณ์</p>`;
   return `<div class="rdv-sets">${S.map((s,si)=>`<div class="rdv-set">${S.length>1?`<div class="rdv-h"><span class="rdv-no">${si+1}</span>${esc(s.n)}</div>`:""}<div class="rdv-grid">${NS.map(([k,l],i)=>{const n=s.i[i],sk=s.sk&&s.sk[i],rp=s.rp&&s.rp[i]&&D.items[s.rp[i]]?s.rp[i]:"";
-    return n?`<div class="rdv-cell"><span class="rdv-it" title="${esc(l)}: ${esc(n)}">${icon(n)}</span>${rp?`<span class="rdv-rp" title="เรปเป็น ${esc(rp)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a5 5 0 0 0 5 5h9"/><path d="m15 12 4 4-4 4"/></svg>${icon(rp)}</span>`:""}${sk?`<em class="rdv-sock" style="--c:${STC[sk]||"var(--gold-hi)"}">ยัด ${esc(sk.toUpperCase())}</em>`:""}</div>`:`<div class="rdv-cell"></div>`}).join("")}</div></div>`).join("")}</div>`}
+    return n?`<div class="rdv-cell" tabindex="0" aria-label="${esc(l)}: ${esc(n)}${rp?` · เรปเป็น ${esc(rp)}`:""}${sk?` · ยัด ${esc(sk.toUpperCase())}`:""}"><span class="rdv-tip"><small>${esc(l)}</small><b>${esc(n)}</b>${rp?`<i>เรปเป็น ${esc(rp)}</i>`:""}${sk?`<em style="--c:${STC[sk]||"var(--gold-hi)"}">ยัด ${esc(sk.toUpperCase())}</em>`:""}</span><span class="rdv-it">${icon(n)}</span>${rp?`<span class="rdv-rp" title="เรปเป็น ${esc(rp)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a5 5 0 0 0 5 5h9"/><path d="m15 12 4 4-4 4"/></svg>${icon(rp)}</span>`:""}${sk?`<em class="rdv-sock" style="--c:${STC[sk]||"var(--gold-hi)"}">ยัด ${esc(sk.toUpperCase())}</em>`:""}</div>`:`<div class="rdv-cell"></div>`}).join("")}</div></div>`).join("")}</div>`}
 function rdOrbs(p){const st=p.g&&p.g.st;let L;
   if(st&&Object.keys(st).length){const nums=STATS.filter(k=>st[k]&&st[k].m==="num").map(k=>+st[k].v||0),mx=Math.max(1,...nums);
     L=STATS.filter(k=>st[k]).map(k=>{const v=st[k];return [k,v.m==="max"?"ตัน":v.m==="follow"?"ตาม":(v.v||"?")+"",v.m==="max"?88:v.m==="follow"?52:Math.max(22,Math.round((+v.v||0)/mx*80)),v.m]})}
