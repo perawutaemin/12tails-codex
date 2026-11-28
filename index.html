@@ -2149,6 +2149,8 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
 @keyframes tdBeat{0%,60%,100%{transform:scale(1)}10%,30%{transform:scale(1.18)}20%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.top-donate svg{animation:none}}
 @media (max-width:760px){.top-donate span{display:none}.top-donate{width:40px;padding:0;justify-content:center}}
+.dn-demo{padding:7px 12px;border-radius:10px;border:1px dashed #e2a33f;color:#f2cf7a;font-size:12.5px;text-align:center}
+.dn-list.demo li,.dn-stat.demo div{border-style:dashed}
 /* ---------- donate popup ---------- */
 body:has(#dnPop.show) #bgm{display:none}
 .dnpop{padding:16px;background:#0d0805;backdrop-filter:none}
@@ -3689,10 +3691,11 @@ async function dnLoad(){DN.loading=true;try{const r=await fetch(API+"/donors",{c
 function dnRedraw(){const r=$("#dnRoot");if(!r)return;const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#dnForm");if(f)return dnWall();r.innerHTML=dnView();dnQR()}
 function dnWall(){const w=$("#dnWall");if(w)w.innerHTML=dnWallHTML()}
 const baht=n=>(+n||0).toLocaleString("th-TH");
-function dnWallHTML(){const L=(DN.list||[]).slice().sort(DN.sort==="top"?(a,b)=>b.amt-a.amt||b.at-a.at:(a,b)=>b.at-a.at);const tot=L.reduce((a,x)=>a+(+x.amt||0),0);
-  return `<div class="dn-stat"><div><small>ยอดสนับสนุนรวม</small><b>฿${baht(tot)}</b></div><div><small>ผู้สนับสนุน</small><b>${L.length}</b></div></div>
+const DN_SAMPLE=(()=>{const h=3600e3,n=Date.now();return [["Haru",500,"ขอบคุณที่ทำเว็บนะ ใช้ทุกวันเลย",2*h],["มิ้นท์",300,"",26*h],["KuyRai",200,"สู้ๆ ครับ",5*h],["Laurentz",150,"อยากให้เพิ่มแผนที่อีก",3*24*h],["focuss",100,"",40*60e3],["น้องหมี",50,"♥",9*h],["Ploy",20,"",12*60e3]].map(([name,amt,msg,ago],i)=>({id:"s"+i,name,amt,msg,at:n-ago}))})();
+function dnWallHTML(){const demo=!DONATE.promptpay&&DN.list&&!DN.list.length;const L=(demo?DN_SAMPLE:(DN.list||[])).slice().sort(DN.sort==="top"?(a,b)=>b.amt-a.amt||b.at-a.at:(a,b)=>b.at-a.at);const tot=L.reduce((a,x)=>a+(+x.amt||0),0);
+  return `${demo?`<div class="dn-demo">ตัวอย่างการแสดงผล · ยังไม่ใช่ผู้สนับสนุนจริง</div>`:""}<div class="dn-stat${demo?" demo":""}"><div><small>ยอดสนับสนุนรวม</small><b>฿${baht(tot)}</b></div><div><small>ผู้สนับสนุน</small><b>${L.length}</b></div></div>
   <div class="dn-sorts">${[["new","ล่าสุด"],["top","ยอดสูงสุด"]].map(([k,l])=>`<button type="button" class="${DN.sort===k?"on":""}" data-dnsort="${k}">${l}</button>`).join("")}</div>
-  ${DN.list===null?`<div class="dn-empty">กำลังโหลด…</div>`:L.length?`<ol class="dn-list">${L.map((x,i)=>{const rk=DN.sort==="top"&&i<3?["gold","silver","bronze"][i]:"";return `<li class="${rk}"><span class="dn-av">${esc((x.name||"?").trim().slice(0,1).toUpperCase())}</span><div><b>${esc(x.name)}</b>${x.msg?`<p>“${esc(x.msg)}”</p>`:""}<small>${ago(x.at)}</small></div><em>฿${baht(x.amt)}</em></li>`}).join("")}</ol>`:`<div class="dn-empty"><b>ยังไม่มีผู้สนับสนุน</b><span>เป็นคนแรกที่ช่วยให้เว็บนี้อยู่ต่อ ♥</span></div>`}`}
+  ${DN.list===null?`<div class="dn-empty">กำลังโหลด…</div>`:L.length?`<ol class="dn-list${demo?" demo":""}">${L.map((x,i)=>{const rk=DN.sort==="top"&&i<3?["gold","silver","bronze"][i]:"";return `<li class="${rk}"><span class="dn-av">${esc((x.name||"?").trim().slice(0,1).toUpperCase())}</span><div><b>${esc(x.name)}</b>${x.msg?`<p>“${esc(x.msg)}”</p>`:""}<small>${ago(x.at)}</small></div><em>฿${baht(x.amt)}</em></li>`}).join("")}</ol>`:`<div class="dn-empty"><b>ยังไม่มีผู้สนับสนุน</b><span>เป็นคนแรกที่ช่วยให้เว็บนี้อยู่ต่อ ♥</span></div>`}`}
 function dnPendHTML(){if(!brdAdmin())return "";const P=DN.pend;return `<section class="dn-card dn-pend"><h3>รอตรวจสลิป <small>เฉพาะแอดมิน · เช็กยอดเงินเข้าก่อนกดอนุมัติ</small></h3>${P===null?`<p class="dn-note">โหลดคิวไม่ได้ (รหัสแอดมินไม่ถูกต้อง?)</p>`:P.length?P.map(x=>`<div class="dn-pi"><div><b>${esc(x.name)}</b> · แจ้งยอด ฿${baht(x.amt)}${x.msg?` · “${esc(x.msg)}”`:""}<small>${ago(x.at)}</small></div><input type="number" min="0" value="${x.amt}" data-dnamt="${x.id}" aria-label="ยอดจริง"><button type="button" class="mk-btn gold" data-dnok="${x.id}">อนุมัติ</button><button type="button" class="bx-mini" data-dndel="${x.id}">ปฏิเสธ</button></div>`).join(""):`<p class="dn-note">ไม่มีสลิปรอตรวจ</p>`}</section>`}
 function dnView(){const mock=!DONATE.promptpay;
   return `<div class="dn-grid"><div class="dn-left">
