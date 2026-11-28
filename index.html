@@ -773,7 +773,7 @@ button.here:disabled{opacity:1;color:inherit}
 .skreset{margin-left:auto;border:1px solid var(--line);background:var(--well);border-radius:999px;padding:7px 16px;color:var(--muted)}
 .skreset:hover:not(:disabled){border-color:#ef8a6c;color:#ef8a6c}
 .skreset:disabled{opacity:.4;cursor:default}
-#sktip{position:fixed;z-index:100;width:320px;max-width:calc(100vw - 16px);padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:rgba(24,18,13,.97);box-shadow:0 16px 40px rgba(0,0,0,.7);pointer-events:none;font-size:13px}
+#sktip{position:fixed;z-index:600;width:320px;max-width:calc(100vw - 16px);padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:rgba(24,18,13,.97);box-shadow:0 16px 40px rgba(0,0,0,.7);pointer-events:none;font-size:13px}
 #sktip .tip-h{display:flex;gap:10px;align-items:center}
 #sktip .tip-h img{width:44px;height:44px;border-radius:9px;border:1px solid var(--line)}
 #sktip .tip-h b{display:block;font-size:15px}
@@ -2203,6 +2203,16 @@ body:has(#dnPop.show) #bgm{display:none}
 .dn-main .dn-tick{flex:1;min-width:0;border-bottom:0;background:none}
 .dn-main .dn-run{padding:9px 0}
 @media (max-width:640px){.dn-mlab{padding:0 10px;font-size:12px}}
+/* ---------- supporter strip inside the top bar (centered pill) ---------- */
+.mhead .dn-main{flex:1 1 260px;max-width:620px;min-height:34px;margin:0 auto;border-radius:999px;background:rgba(30,18,12,.55);border-color:rgba(255,138,122,.25)}
+.mhead .dn-mlab{padding:0 12px;background:rgba(226,85,63,.85);gap:5px}
+.mhead .dn-mlab i{font-size:10px}
+.mhead .dn-main .dn-run{padding:6px 0}
+.mhead .dn-main .dn-ti b{font-size:13.5px}.mhead .dn-main .dn-ti em{font-size:12.5px}.mhead .dn-main .dn-ti i{font-size:12px}.mhead .dn-main .dn-tsep{padding:0 12px;font-size:11px}
+.mhead .dn-main .dn-tick.empty{padding:6px 10px;font-size:12.5px}
+.lockup:has(.side-disc){flex-wrap:wrap}
+.side-disc{display:block;flex-basis:100%;margin:2px 0 0;text-align:center;font-size:11px;color:var(--dim)}
+@media (max-width:760px){.mhead .dn-main{order:9;flex-basis:100%;max-width:none}}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -2272,15 +2282,14 @@ body:has(#dnPop.show) #bgm{display:none}
 <div class="app">
   <aside class="side">
     <header class="lockup">
-      <button class="logo-btn" type="button" id="homeBtn" title="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h1 class="vh">12 Tails Codex คลังข้อมูล</h1>
+      <button class="logo-btn" type="button" id="homeBtn" title="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h1 class="vh">12 Tails Codex คลังข้อมูล</h1><span class="side-disc">เว็บแฟนเมด ไม่ใช่ของ Official</span>
     </header>
 
     <nav class="topics" id="topics" aria-label="หัวข้อ"></nav>
     <span id="imgStatus" hidden></span>
   </aside>
   <main>
-    <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><span class="disclaimer">เว็บแฟนเมด ไม่ใช่ของ Official</span><button type="button" class="top-donate" data-dnopen title="สนับสนุนเว็บ · ดูผู้สนับสนุน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>สนับสนุน</span></button><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
-    <button type="button" class="dn-main" id="dnTickMain" data-dnopen aria-label="ผู้สนับสนุน · กดเพื่อสนับสนุน"></button>
+    <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><button type="button" class="dn-main" id="dnTickMain" data-dnopen aria-label="ผู้สนับสนุน · กดเพื่อสนับสนุน"></button><button type="button" class="top-donate" data-dnopen title="สนับสนุนเว็บ · ดูผู้สนับสนุน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>สนับสนุน</span></button><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
     <div class="filters"><div class="fchips" id="filters"></div><label class="search fsearch" for="q">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="ค้นหาไอเทม NPC มอนสเตอร์…" autocomplete="off">
@@ -2767,6 +2776,9 @@ function skInner(hero){
 `;
 }
 function skillTree(hero){if(!(D.skills||{})[hero])return "";if(!skillImgLoaded)loadSkillImg();return `<section class="d-sec" id="sksec">${skInner(hero)}</section>`}
+function skInfo(hero,c){const L=(D.skills||{})[hero]||[],s=L.find(x=>x.c===c);if(!s)return "";
+  return `<div class="tip-h">${src(s.ic)?`<img src="${src(s.ic)}" alt="">`:""}<div><b>${esc(s.n)} ${s.t===4?"":ROM[s.lvn]||""}</b><span>${["","Basic","A","B","C"][s.t]} · ${s.p?"Passive":"Active"} · Lv. ${s.lv}</span></div></div>
+    <p>${esc(s.d||"")}</p><div class="tip-tags">${s.mp?`<span>MP ${s.mp}</span>`:""}${s.sp?`<span>SP ${s.sp}</span>`:""}${s.dmg&&s.dmg!=="None"?`<span>${esc(s.dmg)}</span>`:""}${s.tg?`<span>${esc(s.tg)}</span>`:""}</div>`}
 function skTip(hero,c){
   const L=D.skills[hero],s=L.find(x=>x.c===c);if(!s)return "";
   const set=skillBuild[hero]||new Set(),lv=skillLevel[hero]??100,stt=skStatus(s,lv,set);
@@ -2777,7 +2789,7 @@ function skTip(hero,c){
 }
 (()=>{const tip=document.createElement("div");tip.id="sktip";tip.hidden=true;document.body.appendChild(tip);
   const place=e=>{const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+18,y=e.clientY+18;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+h>innerHeight-8)y=innerHeight-h-8;tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,y)+"px"};
-  document.addEventListener("mouseover",e=>{const b=e.target.closest(".skp-body .sk");if(!b){tip.hidden=true;return}const [h,c]=b.dataset.sk.split("|");tip.innerHTML=skTip(h,+c);tip.hidden=false;place(e)});
+  document.addEventListener("mouseover",e=>{const r=e.target.closest("[data-skinfo],[data-rsk]");if(r){const [h,c]=(r.dataset.skinfo||r.dataset.rsk).split("|");const html=skInfo(h,+c);if(!html){tip.hidden=true;return}tip.innerHTML=html;tip.hidden=false;place(e);return}const b=e.target.closest(".skp-body .sk[data-sk]");if(!b){tip.hidden=true;return}const [h,c]=b.dataset.sk.split("|");tip.innerHTML=skTip(h,+c);tip.hidden=false;place(e)});
   document.addEventListener("mousemove",e=>{if(!tip.hidden)place(e)});
   document.addEventListener("scroll",()=>{tip.hidden=true},true);
 })();
@@ -3734,7 +3746,7 @@ function dnRedraw(){dnTickAll();const r=$("#dnRoot");if(!r)return;const f=docume
 function dnWall(){const w=$("#dnWall");if(w)w.innerHTML=dnWallHTML();dnTickAll()}
 const baht=n=>(+n||0).toLocaleString("th-TH");
 const DN_SAMPLE=(()=>{const h=3600e3,n=Date.now();return [["Haru",500,"ขอบคุณที่ทำเว็บนะ ใช้ทุกวันเลย",2*h],["มิ้นท์",300,"",26*h],["KuyRai",200,"สู้ๆ ครับ",5*h],["Laurentz",150,"อยากให้เพิ่มแผนที่อีก",3*24*h],["focuss",100,"",40*60e3],["น้องหมี",50,"♥",9*h],["Ploy",20,"",12*60e3]].map(([name,amt,msg,ago],i)=>({id:"s"+i,name,amt,msg,at:n-ago}))})();
-function dnMainHTML(){const demo=!DONATE.promptpay&&DN.list&&!DN.list.length;return `<span class="dn-mlab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>ผู้สนับสนุน${demo?`<i>ตัวอย่าง</i>`:""}</span>${dnTickerHTML()}`}
+function dnMainHTML(){const demo=!DONATE.promptpay&&DN.list&&!DN.list.length;return `<span class="dn-mlab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>${demo?`<i>ตัวอย่าง</i>`:""}</span>${dnTickerHTML()}`}
 function dnTickAll(){const k=$("#dnTick");if(k)k.innerHTML=dnTickerHTML();const m=$("#dnTickMain");if(m&&DN.list)m.innerHTML=dnMainHTML()}
 function dnTickerHTML(){const demo=!DONATE.promptpay&&DN.list&&!DN.list.length,L=(demo?DN_SAMPLE:(DN.list||[])).slice().sort((a,b)=>b.at-a.at).slice(0,30);
   if(!L.length)return `<div class="dn-tick empty"><span>ยังไม่มีผู้สนับสนุน · มาเป็นคนแรกกัน ♥</span></div>`;
@@ -3813,7 +3825,7 @@ function brdCard(x,i){
   return `<article class="pin-card gd-card" data-card="${x.id}" style="--acc:${acc};--d:${Math.min(i,12)*40}ms">
     ${adm?`<button type="button" class="pin-del" data-brddel="${x.id}" title="ลบ (แอดมิน)">ลบ</button>`:""}
     ${favBtn(x.id)}
-    <div class="gd-sks n${n}">${sk.map(c=>`<span class="gd-sk">${skIcon(p.t,c)}</span>`).join("")||`<span class="gd-sk gd-hero">${ring(v.ic||v.img,p.t,"cover")}</span>`}</div>
+    <div class="gd-sks n${n}">${sk.map(c=>`<span class="gd-sk" data-skinfo="${p.t}|${c}">${skIcon(p.t,c)}</span>`).join("")||`<span class="gd-sk gd-hero">${ring(v.ic||v.img,p.t,"cover")}</span>`}</div>
     <h4 class="gd-tt">${esc(p.n)}</h4>
     <div class="gd-tags"><span class="gd-tail" title="${esc(p.t)} · ${esc(v.th)}">${ring(v.ic||v.img,p.t,src(v.ic)?"":"cover")}</span><span class="gd-lv">Lv ${p.l}</span>${x.tags.filter(g=>g==="PVE"||g==="PVP").map(g=>`<i class="gd-pill">${esc(g)}</i>`).join("")}</div>
     <div class="gd-foot"><span class="gd-by"><b>${esc(x.author)}</b> · ${gdDate(x.at)}</span>
@@ -3919,7 +3931,7 @@ function brdRead(id){const x=(BRD.list||[]).find(y=>y.id===id);if(!x)return;cons
   const g=rdOrbs(p),a=rdArticle(p,x),hasSk=!!(D.skills||{})[h],cls=tailClass(v);
   ov.innerHTML=`<div class="lvpop-card rd2 rd3" style="--acc:${acc}">
    <header class="rd3-h">${art?`<img class="rd3-hart" src="${art}" alt="">`:""}
-    ${(()=>{if(!skillImgLoaded)loadSkillImg();const sk=brdSks(p),n=sk.length;return n?`<div class="gd-sks rd-sks n${n}">${sk.map(c=>`<span class="gd-sk">${skIcon(p.t,c)}</span>`).join("")}</div>`:`<span class="rd3-cov${p.ic?" sk":""}">${coverImg(p,art)}</span>`})()}
+    ${(()=>{if(!skillImgLoaded)loadSkillImg();const sk=brdSks(p),n=sk.length;return n?`<div class="gd-sks rd-sks n${n}">${sk.map(c=>`<span class="gd-sk" data-skinfo="${p.t}|${c}">${skIcon(p.t,c)}</span>`).join("")}</div>`:`<span class="rd3-cov${p.ic?" sk":""}">${coverImg(p,art)}</span>`})()}
     <div class="rd3-tt"><span class="rd2-k">${esc(h)} · ${esc(v.th)}${cls?` · ${esc(cls)}`:""} · Skill Lv ${Math.min(100,p.l||100)}</span><h2>${esc(p.n)}</h2>
      <div class="rd2-meta">${x.tags.map(g=>`<i class="pin-tag">${esc(g)}</i>`).join("")}<span>โดย <b>${esc(x.author)}</b></span><span>${ago(x.at)}</span><span class="rd-views" title="จำนวนครั้งที่เปิดอ่าน"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="e-o" d="M1.8 12C4.3 7.2 7.9 4.8 12 4.8s7.7 2.4 10.2 7.2c-2.5 4.8-6.1 7.2-10.2 7.2S4.3 16.8 1.8 12z"/><circle class="e-i" cx="12" cy="12" r="3.9"/><circle class="e-p" cx="12" cy="12" r="1.7"/><circle class="e-s" cx="13.4" cy="10.6" r=".75"/></svg><b id="rdViews">${fmt(x.views||0)}</b><small>ครั้ง</small></span></div></div>
     ${g?`<div class="rd3-gs orbs">${g}</div>`:""}
