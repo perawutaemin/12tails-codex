@@ -2149,6 +2149,17 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
 @keyframes tdBeat{0%,60%,100%{transform:scale(1)}10%,30%{transform:scale(1.18)}20%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.top-donate svg{animation:none}}
 @media (max-width:760px){.top-donate span{display:none}.top-donate{width:40px;padding:0;justify-content:center}}
+/* ---------- donate popup ---------- */
+body:has(#dnPop.show) #bgm{display:none}
+.dnpop{padding:16px;background:#0d0805;backdrop-filter:none}
+.lvpop-card.dn-pop{width:min(1180px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:0;overflow:hidden;background:#1a110b}
+.dn-ph{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#2b1d12,#22170e)}
+.dn-ph>div{flex:1;min-width:0;display:flex;flex-direction:column}.dn-ph b{font-size:18px;color:var(--gold-hi)}.dn-ph small{font-size:12.5px;color:var(--muted)}
+.dn-phi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(226,85,63,.18)}.dn-phi svg{width:22px;height:22px;fill:#ff6b5a}
+.dn-pb{flex:1;min-height:0;overflow:auto;padding:18px;scrollbar-width:thin}
+.dn-pb .dn-right{position:sticky;top:0;max-height:calc(100vh - 140px)}
+@media (max-width:980px){.dn-pb .dn-right{position:static;max-height:none}}
+@media (max-width:640px){.dnpop{padding:0}.lvpop-card.dn-pop{max-height:100vh;max-height:100dvh;height:100dvh;border-radius:0}.dn-pb{padding:12px}}
 </style>
 
 <section class="landing" id="landing" aria-label="หน้าแรก">
@@ -2225,7 +2236,7 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
     <span id="imgStatus" hidden></span>
   </aside>
   <main>
-    <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><span class="disclaimer">เว็บแฟนเมด ไม่ใช่ของ Official</span><button type="button" class="top-donate" data-gwtab="donate" title="สนับสนุนเว็บ · ดูผู้สนับสนุน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>สนับสนุน</span></button><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
+    <div class="mhead"><button class="m-logo" type="button" id="mHome" aria-label="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h2 id="mTitle">กำลังโหลด…</h2><span class="sub" id="mSub"></span><span class="disclaimer">เว็บแฟนเมด ไม่ใช่ของ Official</span><button type="button" class="top-donate" data-dnopen title="สนับสนุนเว็บ · ดูผู้สนับสนุน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>สนับสนุน</span></button><button type="button" class="srv-badge" data-srvpick title="เปลี่ยนเซิร์ฟเวอร์"><img src="srv-other.webp" alt=""><span><small>เซิร์ฟเวอร์</small><b>TailsTopia</b></span></button></div>
     <div class="filters"><div class="fchips" id="filters"></div><label class="search fsearch" for="q">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="ค้นหาไอเทม NPC มอนสเตอร์…" autocomplete="off">
@@ -2255,12 +2266,12 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
       </div>
     </section>
 
-<script>
+<script>var DN_LINK=location.hash==="#donate";
 let D=null,IX=null;const IMG={};
 const st={tab:"tails",q:"",f:{},limit:{},stack:[]};
 const mult={};
 const HIDE_TABS=new Set(["monster","craft","wardrobe"]);
-const TABS=[["tails","12 หาง"],["board","กระดาน Build"],["donate","สนับสนุน"],["map","แผนที่"],["npc","NPC"],["items","ไอเทม"],["breakdown","ย่อยไอเทม"],["market","ซื้อ-ขาย"],["stage","ด่าน & ดรอป"],["sched","บอส & อารีน่า"],["craft","สูตรคราฟ"],["wardrobe","ห้องแต่งตัว"],["monster","มอนสเตอร์"]];
+const TABS=[["tails","12 หาง"],["board","กระดาน Build"],["map","แผนที่"],["npc","NPC"],["items","ไอเทม"],["breakdown","ย่อยไอเทม"],["market","ซื้อ-ขาย"],["stage","ด่าน & ดรอป"],["sched","บอส & อารีน่า"],["craft","สูตรคราฟ"],["wardrobe","ห้องแต่งตัว"],["monster","มอนสเตอร์"]];
 const TOPIC_IMG={npc:["npc","Razan"],craft:["item","Falchion V"],trade:["npc","Pedo"],stage:["stage","tt101"],breakdown:["item","Frozen Wand"],monster:["mon","Carron"],items:["item","Acacite"],server:["acacia"]};
 const TYPE={weapon:"อาวุธ",armor:"ชุด/หมวก",boot:"รองเท้า",accessory:"เครื่องประดับ",trinket:"เครื่องราง",material:"วัตถุดิบ",food:"อาหาร",field:"ใช้ในด่าน",key:"ไอเทมสำคัญ",coin:"เหรียญ",pet:"สัตว์เลี้ยง",mount:"พาหนะ",recipe:"สูตร",prize:"ของรางวัล",misc:"อื่นๆ"};
 const priceOf=v=>[v.gil!=null?fmt(v.gil)+" Gil":"",v.jil!=null?fmt(v.jil)+" Gil":""].filter(Boolean).join(" · ")||gilTxt(v.s||"");
@@ -3667,6 +3678,11 @@ function ppPayload(id,amt){const f=(k,v)=>k+String(v.length).padStart(2,"0")+v;l
   let c=0xFFFF;for(const ch of s){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return s+c.toString(16).toUpperCase().padStart(4,"0")}
 async function dnQR(){const box=$("#dnQR");if(!box)return;try{const qr=await loadLib("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js","qrcode");
   const q=qr(0,"M");q.addData(DONATE.promptpay?ppPayload(DONATE.promptpay):"12 Tails Codex - mock donate QR");q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(_){box.innerHTML=`<span class="dn-qerr">โหลด QR ไม่สำเร็จ</span>`}}
+function dnOpen(){let ov=$("#dnPop");if(!ov){ov=document.createElement("div");ov.id="dnPop";ov.className="lvpop dnpop";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","สนับสนุนเว็บ");document.body.appendChild(ov);
+    ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-dnclose]"))dnClose()})}
+  ov.innerHTML=`<div class="lvpop-card dn-pop"><div class="dn-ph"><span class="dn-phi"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></span><div><b>สนับสนุน 12 Tails Codex</b><small>โดเนทค่าเซิร์ฟเวอร์และเวลาทำเว็บ · ชื่อผู้สนับสนุนขึ้นกำแพง</small></div><button type="button" class="icon-btn" data-dnclose aria-label="ปิด"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div class="dn-pb" id="dnRoot">${dnView()}</div></div>`;
+  void ov.offsetWidth;ov.classList.add("show");document.documentElement.style.overflow="hidden";dnQR();if(!DN.loading)dnLoad()}
+function dnClose(){const ov=$("#dnPop");if(ov)ov.classList.remove("show");document.documentElement.style.overflow="";if(location.hash==="#donate")try{history.replaceState(null,"","#"+(st.tab||"tails"))}catch(_){}}
 async function dnLoad(){DN.loading=true;try{const r=await fetch(API+"/donors",{cache:"no-store"});DN.list=await r.json()}catch(_){DN.list=[]}
   if(brdAdmin())try{const r=await fetch(API+"/donate/pending",{headers:{"X-Admin":brdAdmin()},cache:"no-store"});DN.pend=r.ok?await r.json():null}catch(_){DN.pend=null}
   DN.loading=false;dnRedraw();try{renderSide()}catch(_){}}
@@ -3699,6 +3715,8 @@ async function dnReadSlip(file){DN.slip=null;DN.slipErr="";try{const jsQR=await 
   const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),r=jsQR(d.data,c.width,c.height,{inversionAttempts:"attemptBoth"});
   if(r&&r.data&&r.data.length>=10)DN.slip=r.data;else DN.slipErr="ไม่พบ QR บนสลิป ลองครอปให้เห็น QR ชัดๆ"}catch(_){DN.slipErr="อ่านรูปไม่ได้ ลองใหม่อีกครั้ง"}
   const keep={n:$("#dnName")?.value,a:$("#dnAmt")?.value,m:$("#dnMsg")?.value};const r=$("#dnRoot");if(r){r.innerHTML=dnView();dnQR();if(keep.n!=null){$("#dnName").value=keep.n;$("#dnAmt").value=keep.a;$("#dnMsg").value=keep.m}}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#dnPop.show"))dnClose()});
+setTimeout(()=>{if(DN_LINK){try{$("#landing").hidden=true;$("#srv").hidden=true;enterApp("tails",true)}catch(_){}setTimeout(dnOpen,200)}},600);
 document.addEventListener("change",e=>{if(e.target.id==="dnFile"&&e.target.files[0])dnReadSlip(e.target.files[0])});
 document.addEventListener("submit",async e=>{if(e.target.id!=="dnForm")return;e.preventDefault();if(DN.busy)return;
   const name=$("#dnName").value.trim(),amt=+$("#dnAmt").value||0,msg=$("#dnMsg").value.trim();
@@ -3708,6 +3726,7 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="dnForm")return;e.
     try{localStorage.setItem("ttc-author",JSON.stringify(name))}catch(_){}DN.done=true;DN.slip=null;toast("ส่งสลิปแล้ว ขอบคุณมาก ♥");dnLoad()}
   catch(err){toast(err.message||"ส่งไม่สำเร็จ")}DN.busy=false;const r=$("#dnRoot");if(r){r.innerHTML=dnView();dnQR()}});
 document.addEventListener("click",async e=>{let x;
+  if(e.target.closest("[data-dnopen]")){dnOpen();return}
   if(x=e.target.closest("[data-dnsort]")){DN.sort=x.dataset.dnsort;dnWall();return}
   if(e.target.closest("[data-dnagain]")){DN.done=false;dnRedraw();return}
   if(x=e.target.closest("[data-dnok]")){const id=x.dataset.dnok,a=$(`[data-dnamt="${id}"]`);x.disabled=true;try{const r=await fetch(API+"/donate/"+id+"/approve",{method:"POST",headers:{"content-type":"application/json","X-Admin":brdAdmin()},body:JSON.stringify({amt:a?+a.value:undefined})});if(!r.ok)throw 0;toast("อนุมัติแล้ว")}catch(_){toast("อนุมัติไม่สำเร็จ")}dnLoad();return}
