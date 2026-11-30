@@ -33,18 +33,7 @@ A fan-made reference site for the game **12 Tails Online** (TailsTopia server).
 | `deploy.ps1` | Copies the latest build files and pushes them to GitHub Pages |
 | `start-tunnel.ps1`, `start-tunnel.bat` | Helper scripts for a local preview tunnel |
 
-## Deploy
-
-### Website
-
-The site is hosted on GitHub Pages (branch `main`, root folder).
-
-```powershell
-git pull        # always pull first so you don't overwrite newer commits
-./deploy.ps1
-```
-
-### Build-board API (Cloudflare Worker)
+## Build-board API (Cloudflare Worker)
 
 The build board and visit counter run on a Cloudflare Worker. Data is stored in the KV namespace `TTC_VISITS`.
 
