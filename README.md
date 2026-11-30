@@ -28,27 +28,12 @@ A fan-made reference site for the game **12 Tails Online** (TailsTopia server).
 | `img-*.json` | Icons and artwork, stored as base64 WebP |
 | `maps.json`, `maps/` | Area maps and NPC positions |
 | `wd/`, `wardrobe.json` | Outfit images for the dressing room (hidden menu) |
-| `counter/` | Cloudflare Worker for the visit counter and build-board API (`worker.js`, `wrangler.toml`) |
-| `functions/api/visits.js` | Alternative visit counter for Cloudflare Pages Functions |
 | `deploy.ps1` | Copies the latest build files and pushes them to GitHub Pages |
 | `start-tunnel.ps1`, `start-tunnel.bat` | Helper scripts for a local preview tunnel |
 
-## Build-board API (Cloudflare Worker)
-
-The build board and visit counter run on a Cloudflare Worker. Data is stored in the KV namespace `TTC_VISITS`.
-
-```bash
-cd counter
-npx wrangler login
-npx wrangler deploy
-npx wrangler secret put ADMIN_KEY   # admin password used to delete builds
-```
-
-The site calls the Worker at `https://12tails-codex-visits.ails-odex.workers.dev`. If the Worker URL changes, update the `API` constant in `index.html`.
-
 ## License
 
-The **source code** of this project (the HTML, CSS, and JavaScript in `index.html`, the Worker code, and the scripts) is released under the [MIT License](LICENSE).
+The **source code** of this project (the HTML, CSS, and JavaScript in `index.html`, and the scripts) is released under the [MIT License](LICENSE).
 
 The MIT License **does not** cover third-party content in this repository:
 
