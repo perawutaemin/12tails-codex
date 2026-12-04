@@ -3726,7 +3726,7 @@ document.addEventListener("keydown",e=>{if(!$("#gwPop.show"))return;if(e.key==="
 const _skRedraw2=skRedraw;skRedraw=function(h){_skRedraw2(h);const k=document.getElementById("gwks");if(k&&GW&&GW.t===h){k.innerHTML=gwKeys();gwSave()}};
 /* ---------- donate ---------- */
 // Fill PROMPTPAY with the real number (phone or ID) to switch the QR from mock to live.
-const DONATE={promptpay:"",name:"12 Tails Codex"};
+const DONATE={promptpay:"0628052244",name:"12 Tails Codex"};
 var DN={list:null,pend:null,loading:false,sort:"new",slip:null,slipErr:"",busy:false,done:false};
 function loadLib(u,g){return window[g]?Promise.resolve(window[g]):new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=()=>ok(window[g]);s.onerror=no;document.head.appendChild(s)})}
 function ppPayload(id,amt){const f=(k,v)=>k+String(v.length).padStart(2,"0")+v;let n=String(id).replace(/\D/g,"");const acc=n.length>=13?f("02",n):f("01",("0066"+n.replace(/^0/,"")).slice(-13));
