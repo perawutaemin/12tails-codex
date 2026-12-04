@@ -2,6 +2,8 @@
 
 A fan-made reference site for the game **12 Tails Online** (TailsTopia server).
 
+Made by **focuss**.
+
 **Live site:** https://perawutaemin.github.io/12tails-codex/
 
 > **Unofficial fan project.** This site is not affiliated with, endorsed by, or connected to the developers or publishers of 12 Tails Online. All game names, artwork, icons, and in-game data belong to their respective owners.

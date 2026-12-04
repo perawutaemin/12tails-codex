@@ -2100,7 +2100,7 @@ button.gw-opt:hover{border-color:var(--gold);transform:translateY(-2px)}
 .dn-left{display:flex;flex-direction:column;gap:16px;min-width:0}
 .dn-card{padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--weave),var(--panel)}
 .dn-card h3{margin:0 0 12px;font-size:17px;color:var(--gold-hi);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.dn-card h3 small{font-size:12px;font-weight:400;color:var(--muted)}
-.dn-mock{padding:10px 14px;border-radius:12px;border:1px dashed #e2a33f;background:rgba(226,163,63,.08);color:#f2cf7a;font-size:13px}.dn-mock b{margin-right:6px}
+.dn-mock{padding:10px 14px;border-radius:12px;border:1px dashed #e2a33f;background:rgba(226,163,63,.08);color:#f2cf7a;font-size:13px}.dn-mock b{margin-right:6px}.side-disc .by-me{color:var(--gold-hi);font-weight:700}
 .dn-pay{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
 .dn-qr{position:relative;padding:12px;border-radius:16px;background:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
 .dn-qr #dnQR{aspect-ratio:1;display:grid;place-items:center}.dn-qr svg{width:100%;height:100%;display:block}
@@ -2225,7 +2225,7 @@ body:has(#dnPop.show) #bgm{display:none}
   </header>
   <div class="ln-stage">
     <div class="ln-copy">
-      <div class="ln-kicker">คู่มือแฟนเมด · เซิร์ฟ TailsTopia</div>
+      <div class="ln-kicker">คู่มือแฟนเมด · เซิร์ฟ TailsTopia · ทำโดย focuss</div>
       <h2 class="ln-title"><span>คลังข้อมูล</span><span>12 หางออนไลน์</span></h2>
       <p class="ln-lead">สูตรคราฟ ร้านค้า การแลกของ และของดรอปทุกภารกิจ รวมไว้ในที่เดียว กดที่ไอเทมไหนก็รู้ว่าหาได้จากตรงไหน</p>
       <div class="ln-facts" id="lnFacts"></div>
@@ -2282,7 +2282,7 @@ body:has(#dnPop.show) #bgm{display:none}
 <div class="app">
   <aside class="side">
     <header class="lockup">
-      <button class="logo-btn" type="button" id="homeBtn" title="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h1 class="vh">12 Tails Codex คลังข้อมูล</h1><span class="side-disc">เว็บแฟนเมด ไม่ใช่ของ Official</span>
+      <button class="logo-btn" type="button" id="homeBtn" title="กลับหน้าแรก"><img src="logo.webp" alt="12 Tails Codex"></button><h1 class="vh">12 Tails Codex คลังข้อมูล</h1><span class="side-disc">เว็บแฟนเมด ไม่ใช่ของ Official<br>ทำโดย <b class="by-me">focuss</b></span>
     </header>
 
     <nav class="topics" id="topics" aria-label="หัวข้อ"></nav>
@@ -3761,7 +3761,7 @@ function dnView(){const mock=!DONATE.promptpay;
   return `<div class="dn-grid"><div class="dn-left">
    ${mock?`<div class="dn-mock"><b>โหมดทดลอง</b> ยังไม่ได้ใส่เลขพร้อมเพย์จริง · QR นี้เป็นตัวอย่าง สแกนจ่ายไม่ได้ · สลิปจะรอแอดมินตรวจ</div>`:""}
    <section class="dn-card dn-pay"><div class="dn-qr${mock?" mock":""}"><div id="dnQR"><span class="dn-qerr">กำลังสร้าง QR…</span></div>${mock?`<i>ตัวอย่าง</i>`:""}</div>
-    <div class="dn-how"><h3>ช่วยสนับสนุนเว็บ</h3><p>เว็บนี้ทำโดยแฟนเกม ใช้ฟรีไม่มีโฆษณา ทุกบาทช่วยค่าเซิร์ฟเวอร์และเวลาเติมข้อมูลใหม่</p>
+    <div class="dn-how"><h3>ช่วยสนับสนุนเว็บ</h3><p>เว็บนี้ทำโดย <b>focuss</b> แฟนเกมคนหนึ่ง ใช้ฟรีไม่มีโฆษณา ทุกบาทช่วยค่าเซิร์ฟเวอร์และเวลาเติมข้อมูลใหม่</p>
      <ol><li><b>1</b>สแกน QR พร้อมเพย์ จ่ายเท่าไรก็ได้</li><li><b>2</b>อัปโหลดสลิป พร้อมชื่อที่อยากให้แสดง</li><li><b>3</b>ตรวจแล้วชื่อขึ้นกำแพงผู้สนับสนุน</li></ol>
      <span class="dn-pp">พร้อมเพย์ · ${esc(DONATE.name)}${DONATE.promptpay?` · ${esc(DONATE.promptpay.replace(/(\d{3})(\d+)(\d{3})$/,"$1-xxx-$3"))}`:""}</span></div></section>
    <section class="dn-card"><h3>แจ้งการสนับสนุน</h3>${DN.done?`<div class="dn-done"><b>ขอบคุณมาก ♥</b><span>ได้รับสลิปแล้ว ${DONATE.slipApi?"ชื่อของคุณขึ้นกำแพงแล้ว":"รอตรวจสอบสักครู่ แล้วชื่อจะขึ้นกำแพง"}</span><button type="button" class="bx-mini" data-dnagain>แจ้งอีกครั้ง</button></div>`:`
